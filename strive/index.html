@@ -824,6 +824,15 @@ body::before {
   </div>
 </div>
 
+
+<!-- AI OpenBuild 2026-12-08-10 赛期新增：AI 薄弱点诊断卡（详见下方脚本区同名注释块） -->
+<div class="card" id="weakspot-card" style="border-color:rgba(201,169,110,0.25);">
+  <h2>🎯 AI 薄弱点诊断 <span style="font-size:10px;color:var(--ink-dim);">（OpenBuild 赛期新增 · 读近7天数据）</span></h2>
+  <div id="weakspot-content">
+    <div style="text-align:center;padding:20px;color:var(--ink-dim);font-size:12px;">⏳ 正在诊断薄弱点...</div>
+  </div>
+</div>
+
 <!-- API 设置 -->
 <div class="settings-toggle" onclick="toggleSettings()">⚙ API 设置</div>
 <div class="settings-panel" id="settings-panel">
@@ -2633,6 +2642,224 @@ function renderStaleResourceList() {
   }
 }
 
+// ══════════════════════════════════════════════════════════════
+// AI OpenBuild 2026-12-08–10 赛期新增：AI 薄弱点诊断卡
+// 赛前已有：打卡 / 汇报 / DeepSeek 评分 / 今日建议 / 网课资源 / 数据统计
+// 赛期新增（本段全部代码 + 上方 #weakspot-card 卡片）：
+//   读本地已有的近 7 天汇报 + AI 估算进度，算出最弱一科，
+//   给一句话原因、一门免费网课、一道 DeepSeek 练习题（带“换一题”）。
+// 算法（公开、可复核）：最弱科目 = AI 估算进度（strive_prog_*）最低的一科；
+// 进度相同时，按近 7 天汇报中提到该科的次数少者优先；再相同按
+// 数学一 → 408 → 英语一 → 政治的固定顺序。进度来自已有功能
+// renderProgressBars 同步写入的 localStorage，汇报来自已有 strive_reports。
+// 不上传任何数据；Key 仍只存浏览器本地；无 Key 时用本地题库示例题并明确标注。
+// ══════════════════════════════════════════════════════════════
+const WEAKSPOT_SUBJECTS = [
+  { key: 'math', label: '数学一', course: '张宇基础30讲' },
+  { key: 'cs', label: '408 专业课', course: '王道数据结构+计组' },
+  { key: 'eng', label: '英语一', course: '唐迟阅读方法论' },
+  { key: 'pol', label: '政治', course: '徐涛马原强化' },
+];
+
+// 无 Key 时的本地题库示例题（每科 1 道，均已人工核对答案；明确标注“本地题库”）。
+const WEAKSPOT_FALLBACK_QUESTIONS = {
+  math: {
+    question: '求极限：lim(x→0) (sin x − x) / x³',
+    hint: '用泰勒展开：sin x = x − x³/6 + o(x³)，代入后约分。',
+    answer: 'sin x = x − x³/6 + o(x³)，所以 (sin x − x)/x³ = (−x³/6 + o(x³))/x³ → −1/6。答案：−1/6。',
+  },
+  cs: {
+    question: '已知一棵二叉树的先序遍历为 ABDGHCEFI，中序遍历为 GDHBAECIF，求它的后序遍历。',
+    hint: '先序第一个是根；用根把中序分成左、右子树，递归下去。',
+    answer: '根 A，左子树先序 BDGH、中序 GDHB；右子树先序 CEFI、中序 ECIF。左子树后序 GHDB，右子树后序 EIFC，所以整树后序为 GHDBEIFCA。',
+  },
+  eng: {
+    question: 'Neither the teacher nor the students ___ in the classroom at that moment. (A. was  B. were  C. is  D. are)',
+    hint: 'neither...nor... 作主语时，谓语动词与靠近它的主语一致（就近原则），再看时态。',
+    answer: '选 B。靠近谓语的主语是 the students（复数），且 at that moment 表过去，be 动词用 were。',
+  },
+  pol: {
+    question: '某企业投入可变资本 100 万元，生产过程中创造剩余价值 200 万元，求剩余价值率。',
+    hint: '剩余价值率 m′ = m / v，其中 m 是剩余价值，v 是可变资本。',
+    answer: 'm′ = 200 / 100 = 200%。剩余价值率反映资本家对工人的剥削程度。',
+  },
+};
+
+function weakspotEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// 纯函数：输入汇报对象与各科进度，输出诊断结果（可脱离 DOM 单独测试）。
+function computeWeakSpotData(reports, prog) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push(d.toISOString().slice(0, 10));
+  }
+  const recent = days.map(d => reports[d]).filter(Boolean);
+  const scores = recent.map(r => r.score).filter(s => typeof s === 'number');
+  const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  const rows = WEAKSPOT_SUBJECTS.map((s, idx) => {
+    const mentions = recent.filter(r => {
+      const fb = r.subject_feedback && r.subject_feedback[s.key];
+      return typeof fb === 'string' && fb.trim().length > 0;
+    }).length;
+    return {
+      key: s.key, label: s.label, course: s.course, idx,
+      prog: Math.min(100, Math.max(0, parseInt(prog[s.key]) || 0)),
+      mentions,
+    };
+  });
+  const hasData = recent.length > 0 || rows.some(r => r.prog > 0);
+  const sorted = [...rows].sort((a, b) =>
+    (a.prog - b.prog) || (a.mentions - b.mentions) || (a.idx - b.idx));
+  return { weakest: sorted[0], rows, avgScore, reportDays: recent.length, hasData };
+}
+
+function weakspotReason(data) {
+  const w = data.weakest;
+  const avg = data.avgScore == null ? '暂无评分' : `7 天平均分 ${data.avgScore} 分`;
+  return `${w.label}进度 ${w.prog}%，为四科最低；近 7 天 ${data.reportDays} 条汇报中有 ${w.mentions} 条提到该科，${avg}。`;
+}
+
+function getWeakSpotQuestionCache() {
+  const c = S('weakspot_q');
+  return (c && c.date === today()) ? c : null;
+}
+
+async function generateWeakSpotQuestion(subjectKey) {
+  const cached = getWeakSpotQuestionCache();
+  if (cached && cached.subject === subjectKey) return cached;
+  const subject = WEAKSPOT_SUBJECTS.find(s => s.key === subjectKey);
+  let q = null; let source = '本地题库';
+  if (getApiKey()) {
+    try {
+      const res = await callDeepSeek(
+        '你是考研出题老师。只返回严格 JSON，不要任何解释。',
+        `科目：${subject.label}。学生薄弱点：${weakspotReason(window.__weakspotData)}。请出 1 道与该薄弱点相关的练习题，难度与考研真题相当。只返回严格 JSON：{"question": "题干", "hint": "只给解题思路，不给答案", "answer": "完整解析，含最终答案"}`,
+      );
+      if (res && res.question && res.answer) { q = res; source = 'DeepSeek 生成'; }
+    } catch (e) { /* 出题失败则降级到本地题库 */ }
+  }
+  if (!q) q = WEAKSPOT_FALLBACK_QUESTIONS[subjectKey];
+  const out = { date: today(), subject: subjectKey, source, question: q.question, hint: q.hint, answer: q.answer };
+  S('weakspot_q', out);
+  return out;
+}
+
+function renderWeakSpot() {
+  const container = document.getElementById('weakspot-content');
+  if (!container) return;
+  const reports = getReports();
+  const prog = {};
+  WEAKSPOT_SUBJECTS.forEach(s => { prog[s.key] = S('prog_' + s.key) || 0; });
+  const data = computeWeakSpotData(reports, prog);
+  window.__weakspotData = data;
+  const isSample = !!S('weakspot_sample');
+  let html = '';
+  if (!data.hasData) {
+    html += '<div style="text-align:center;padding:16px;color:var(--ink-dim);font-size:12px;line-height:1.8;">'
+      + '暂无足够数据：近 7 天没有汇报记录，各科进度也为 0。<br>提交一份每日汇报后，诊断卡会自动算出最弱一科；也可以先加载一周样本数据演示。'
+      + '</div>';
+  } else {
+    const w = data.weakest;
+    html += `<div style="font-size:12px;color:var(--ink-dim);">本周最薄弱科目${isSample ? '（样本数据演示）' : ''}</div>`;
+    html += `<div style="font-size:26px;font-family:var(--mono);color:var(--gold);margin:4px 0;">${weakspotEsc(w.label)}</div>`;
+    html += `<div style="font-size:13px;color:var(--ink);line-height:1.7;">${weakspotEsc(weakspotReason(data))}</div>`;
+    html += '<div style="margin:12px 0;">' + data.rows.map(r =>
+      `<div class="progress-row"><div class="progress-label">${weakspotEsc(r.label)}</div>`
+      + `<div class="progress-track"><div class="progress-fill ${r.key}" style="width:${r.prog}%;background:var(--gold);"></div></div>`
+      + `<div class="progress-val">${r.prog}%</div></div>`
+    ).join('') + '</div>';
+    html += `<div style="font-size:13px;margin-bottom:12px;">📺 推荐网课：<a href="${getCourseLink(w.course, w.key)}" target="_blank" style="color:var(--gold);text-decoration:none;">${weakspotEsc(w.course)} →</a></div>`;
+    html += '<div id="weakspot-question" style="border-top:1px solid var(--line);padding-top:12px;font-size:13px;line-height:1.7;">'
+      + '<div style="font-size:12px;color:var(--ink-dim);margin-bottom:6px;">✏️ 每日一练（先做再看解析）</div>'
+      + '<div style="color:var(--ink-dim);">⏳ 正在出题...</div></div>';
+  }
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">'
+    + '<button class="btn small primary" onclick="renderWeakSpot()">🔍 重新诊断</button>'
+    + '<button class="btn small" onclick="refreshWeakSpotQuestion()">🔄 换一题</button>'
+    + (isSample
+      ? '<button class="btn small" onclick="clearWeakSpotSample()">🧹 清除样本数据</button>'
+      : '<button class="btn small" onclick="seedWeakSpotSample()">🧪 加载一周样本数据</button>')
+    + '</div>';
+  html += '<div style="font-size:10px;color:var(--ink-dim);margin-top:8px;">诊断只读浏览器本地数据，不上传；样本数据会临时覆盖当前汇报与进度，清除后恢复。</div>';
+  container.innerHTML = html;
+  if (data.hasData) {
+    generateWeakSpotQuestion(data.weakest.key).then(q => {
+      const box = document.getElementById('weakspot-question');
+      if (!box) return;
+      box.innerHTML = '<div style="font-size:12px;color:var(--ink-dim);margin-bottom:6px;">✏️ 每日一练（先做再看解析）'
+        + `<span style="float:right;">${weakspotEsc(q.source)}</span></div>`
+        + `<div style="margin-bottom:8px;">${weakspotEsc(q.question)}</div>`
+        + `<div style="display:flex;gap:8px;"><button class="btn small" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">💡 看提示</button>`
+        + `<div style="display:none;font-size:12px;color:var(--gold-burn);">${weakspotEsc(q.hint)}</div></div>`
+        + `<div style="margin-top:8px;"><button class="btn small" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">✅ 我做完了，看解析</button>`
+        + `<div style="display:none;font-size:12px;color:var(--ink);margin-top:6px;">${weakspotEsc(q.answer)}</div></div>`;
+    }).catch(() => {
+      const box = document.getElementById('weakspot-question');
+      if (box) box.innerHTML = '<div style="font-size:12px;color:var(--ink-dim);">出题失败，请点“换一题”重试，或检查 DeepSeek Key。</div>';
+    });
+  }
+}
+
+async function refreshWeakSpotQuestion() {
+  const data = window.__weakspotData;
+  if (!data || !data.hasData) { renderWeakSpot(); return; }
+  if (!getApiKey()) {
+    toast('未配置 DeepSeek Key，当前为本地题库示例题；配置 Key 后“换一题”由 DeepSeek 生成新题');
+    return;
+  }
+  S('weakspot_q', null);
+  const box = document.getElementById('weakspot-question');
+  if (box) box.innerHTML = '<div style="font-size:12px;color:var(--ink-dim);">⏳ DeepSeek 正在出新题...</div>';
+  renderWeakSpot();
+}
+
+// 演示用：写入一周样本数据（先备份现有汇报与进度，清除时恢复）。
+function seedWeakSpotSample() {
+  S('weakspot_reports_backup', getReports());
+  const progBackup = {};
+  WEAKSPOT_SUBJECTS.forEach(s => { progBackup[s.key] = S('prog_' + s.key) || 0; });
+  S('weakspot_prog_backup', progBackup);
+  const sampleFeedback = {
+    math: '极限计算速度慢，洛必达使用条件常弄错',
+    cs: '数据结构树遍历较熟，计组流水线一般',
+    eng: '阅读正确率稳定，长难句分析还行',
+    pol: '马原概念基本掌握，选择题正确率尚可',
+  };
+  const scores = [76, 82, 75, 80, 77, 83, 79];
+  const reports = {};
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    reports[key] = {
+      date: key, score: scores[6 - i], grade: 'B',
+      comment: '样本数据：演示用汇报',
+      subject_feedback: { ...sampleFeedback },
+    };
+  }
+  S('reports', reports);
+  S('prog_math', 25); S('prog_cs', 42); S('prog_eng', 58); S('prog_pol', 35);
+  S('weakspot_sample', true); S('weakspot_q', null);
+  toast('已加载一周样本数据（数学一最弱）');
+  renderWeakSpot();
+}
+
+function clearWeakSpotSample() {
+  const backup = S('weakspot_reports_backup');
+  if (backup) S('reports', backup);
+  const progBackup = S('weakspot_prog_backup');
+  if (progBackup) WEAKSPOT_SUBJECTS.forEach(s => { S('prog_' + s.key, progBackup[s.key] || 0); });
+  S('weakspot_reports_backup', null); S('weakspot_prog_backup', null);
+  S('weakspot_sample', null); S('weakspot_q', null);
+  toast('样本数据已清除，恢复之前的数据');
+  renderWeakSpot();
+}
+// ══ /AI OpenBuild 2026-12-08–10 新增：AI 薄弱点诊断卡 ══
+
 // ── 初始化 ──────────────────────────────
 function init() {
   // 恢复 API 设置
@@ -2681,6 +2908,9 @@ function init() {
 
   // 渲染今日建议
   renderAdvice();
+
+  // AI OpenBuild 赛期新增：渲染薄弱点诊断卡
+  renderWeakSpot();
 
 }
 
