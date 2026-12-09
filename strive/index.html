@@ -2661,28 +2661,78 @@ const WEAKSPOT_SUBJECTS = [
   { key: 'pol', label: '政治', course: '徐涛马原强化' },
 ];
 
-// 无 Key 时的本地题库示例题（每科 1 道，均已人工核对答案；明确标注“本地题库”）。
+// 无 Key 时的本地题库示例题（每科 3 道，均已人工核对答案；明确标注“本地题库”。
+// 2026-12-09 修：原每科只有 1 道，“换一题”无 Key 时只弹提示不换题，点了也是同一道；
+// 现每科 3 道，“换一题”在本地题库内按顺序轮换，轮完一圈才重复）。
 const WEAKSPOT_FALLBACK_QUESTIONS = {
-  math: {
-    question: '求极限：lim(x→0) (sin x − x) / x³',
-    hint: '用泰勒展开：sin x = x − x³/6 + o(x³)，代入后约分。',
-    answer: 'sin x = x − x³/6 + o(x³)，所以 (sin x − x)/x³ = (−x³/6 + o(x³))/x³ → −1/6。答案：−1/6。',
-  },
-  cs: {
-    question: '已知一棵二叉树的先序遍历为 ABDGHCEFI，中序遍历为 GDHBAECIF，求它的后序遍历。',
-    hint: '先序第一个是根；用根把中序分成左、右子树，递归下去。',
-    answer: '根 A，左子树先序 BDGH、中序 GDHB；右子树先序 CEFI、中序 ECIF。左子树后序 GHDB，右子树后序 EIFC，所以整树后序为 GHDBEIFCA。',
-  },
-  eng: {
-    question: 'Neither the teacher nor the students ___ in the classroom at that moment. (A. was  B. were  C. is  D. are)',
-    hint: 'neither...nor... 作主语时，谓语动词与靠近它的主语一致（就近原则），再看时态。',
-    answer: '选 B。靠近谓语的主语是 the students（复数），且 at that moment 表过去，be 动词用 were。',
-  },
-  pol: {
-    question: '某企业投入可变资本 100 万元，生产过程中创造剩余价值 200 万元，求剩余价值率。',
-    hint: '剩余价值率 m′ = m / v，其中 m 是剩余价值，v 是可变资本。',
-    answer: 'm′ = 200 / 100 = 200%。剩余价值率反映资本家对工人的剥削程度。',
-  },
+  math: [
+    {
+      question: '求极限：lim(x→0) (sin x − x) / x³',
+      hint: '用泰勒展开：sin x = x − x³/6 + o(x³)，代入后约分。',
+      answer: 'sin x = x − x³/6 + o(x³)，所以 (sin x − x)/x³ = (−x³/6 + o(x³))/x³ → −1/6。答案：−1/6。',
+    },
+    {
+      question: '求极限：lim(x→0) (eˣ − 1 − x) / x²',
+      hint: '用泰勒展开：eˣ = 1 + x + x²/2 + o(x²)，代入后约分。',
+      answer: 'eˣ = 1 + x + x²/2 + o(x²)，所以 (eˣ − 1 − x)/x² = (x²/2 + o(x²))/x² → 1/2。答案：1/2。',
+    },
+    {
+      question: '求不定积分：∫ ln x dx',
+      hint: '用分部积分法：取 u = ln x，dv = dx。',
+      answer: '∫ ln x dx = x ln x − ∫ x · (1/x) dx = x ln x − ∫ dx = x ln x − x + C。答案：x ln x − x + C。',
+    },
+  ],
+  cs: [
+    {
+      question: '已知一棵二叉树的先序遍历为 ABDGHCEFI，中序遍历为 GDHBAECIF，求它的后序遍历。',
+      hint: '先序第一个是根；用根把中序分成左、右子树，递归下去。',
+      answer: '根 A，左子树先序 BDGH、中序 GDHB；右子树先序 CEFI、中序 ECIF。左子树后序 GHDB，右子树后序 EIFC，所以整树后序为 GHDBEIFCA。',
+    },
+    {
+      question: '入栈顺序为 1, 2, 3, 4, 5，下列哪一个不可能是出栈序列？(A. 5 4 3 2 1  B. 4 5 3 2 1  C. 4 3 5 1 2  D. 1 2 3 4 5)',
+      hint: '按序列模拟进出栈：5 出栈后栈里还剩 1、2，下一个出栈的只能是 2。',
+      answer: '选 C。按 C 模拟：1、2、3、4 入栈，4 出；3 出；5 入栈，5 出，此时栈内为 1、2（栈顶是 2），下一个出栈只能是 2，不可能是 1。A、B、D 都可由合法进出栈得到。',
+    },
+    {
+      question: '一棵完全二叉树共有 100 个节点，求它的叶子节点个数。',
+      hint: '设叶子节点 n₀、度为 2 的节点 n₂，则 n₀ = n₂ + 1；再看度为 1 的节点个数在完全二叉树里只能是 0 或 1。',
+      answer: '节点总数 n = n₀ + n₁ + n₂，n₀ = n₂ + 1，所以 n = 2n₀ + n₁ − 1。n = 100 为偶数时 n₁ = 1，代入得 n₀ = (100 + 1 − 1)/2 = 50。答案：50 个。',
+    },
+  ],
+  eng: [
+    {
+      question: 'Neither the teacher nor the students ___ in the classroom at that moment. (A. was  B. were  C. is  D. are)',
+      hint: 'neither...nor... 作主语时，谓语动词与靠近它的主语一致（就近原则），再看时态。',
+      answer: '选 B。靠近谓语的主语是 the students（复数），且 at that moment 表过去，be 动词用 were。',
+    },
+    {
+      question: 'If I ___ more careful, I wouldn’t have made so many mistakes in the exam. (A. was  B. had been  C. were  D. would be)',
+      hint: '与过去事实相反的虚拟语气：if 从句用什么时态？主句 wouldn’t have done 对应哪种从句？',
+      answer: '选 B。主句 wouldn’t have made 是与过去事实相反，主句 would have done，从句用 had done（过去完成时），所以是 had been。',
+    },
+    {
+      question: 'This is the professor ___ lecture impressed me most. (A. who  B. whose  C. whom  D. which)',
+      hint: '空格后面是名词 lecture，空格处需要一个能修饰名词、表示所属关系的词。',
+      answer: '选 B。lecture 是名词，前面需要所有格限定词 whose（the professor’s lecture）；who/whom 作主语或宾语，which 指物，都不对。',
+    },
+  ],
+  pol: [
+    {
+      question: '某企业投入可变资本 100 万元，生产过程中创造剩余价值 200 万元，求剩余价值率。',
+      hint: '剩余价值率 m′ = m / v，其中 m 是剩余价值，v 是可变资本。',
+      answer: 'm′ = 200 / 100 = 200%。剩余价值率反映资本家对工人的剥削程度。',
+    },
+    {
+      question: '生产一件商品的社会必要劳动时间是 2 小时，价值量为 20 元。若生产该商品的社会劳动生产率提高一倍，则该商品的价值量变为多少？(A. 10 元  B. 20 元  C. 40 元  D. 5 元)',
+      hint: '单位商品价值量与生产该商品的社会劳动生产率成什么比？社会必要劳动时间会怎么变？',
+      answer: '选 A。社会劳动生产率提高一倍，生产一件商品的社会必要劳动时间由 2 小时变为 1 小时，单位商品价值量与社会劳动生产率成反比，所以由 20 元变为 10 元。',
+    },
+    {
+      question: '某企业资本有机构成 c : v = 4 : 1，可变资本 v 为 100 万元，求不变资本 c 是多少万元？',
+      hint: '资本有机构成 c : v 是不变资本与可变资本的比值。',
+      answer: 'c : v = 4 : 1，v = 100 万元，所以 c = 4 × 100 = 400 万元。答案：400 万元。',
+    },
+  ],
 };
 
 function weakspotEsc(s) {
@@ -2729,11 +2779,11 @@ function getWeakSpotQuestionCache() {
   return (c && c.date === today()) ? c : null;
 }
 
-async function generateWeakSpotQuestion(subjectKey) {
+async function generateWeakSpotQuestion(subjectKey, forceNext) {
   const cached = getWeakSpotQuestionCache();
-  if (cached && cached.subject === subjectKey) return cached;
+  if (cached && cached.subject === subjectKey && !forceNext) return cached;
   const subject = WEAKSPOT_SUBJECTS.find(s => s.key === subjectKey);
-  let q = null; let source = '本地题库';
+  let q = null; let source = '本地题库'; let qIndex = null;
   if (getApiKey()) {
     try {
       const res = await callDeepSeek(
@@ -2743,8 +2793,18 @@ async function generateWeakSpotQuestion(subjectKey) {
       if (res && res.question && res.answer) { q = res; source = 'DeepSeek 生成'; }
     } catch (e) { /* 出题失败则降级到本地题库 */ }
   }
-  if (!q) q = WEAKSPOT_FALLBACK_QUESTIONS[subjectKey];
-  const out = { date: today(), subject: subjectKey, source, question: q.question, hint: q.hint, answer: q.answer };
+  if (!q) {
+    // 本地题库：按顺序轮换。forceNext（点“换一题”）时取下一道，轮完一圈才重复；
+    // 否则沿用当前缓存的序号（无缓存时从第 1 道开始），科目变了也从第 1 道开始。
+    const list = WEAKSPOT_FALLBACK_QUESTIONS[subjectKey] || [];
+    const isLocalCached = cached && cached.subject === subjectKey
+      && cached.source === '本地题库' && typeof cached.index === 'number';
+    qIndex = isLocalCached
+      ? (forceNext ? (cached.index + 1) % list.length : cached.index % list.length)
+      : 0;
+    q = list[qIndex];
+  }
+  const out = { date: today(), subject: subjectKey, source, index: qIndex, question: q.question, hint: q.hint, answer: q.answer };
   S('weakspot_q', out);
   return out;
 }
@@ -2808,12 +2868,21 @@ function renderWeakSpot() {
 async function refreshWeakSpotQuestion() {
   const data = window.__weakspotData;
   if (!data || !data.hasData) { renderWeakSpot(); return; }
+  const box = document.getElementById('weakspot-question');
   if (!getApiKey()) {
+    // 无 Key：不在原地弹提示了事，改为在本地题库内轮换到下一道不同的题。
+    const list = WEAKSPOT_FALLBACK_QUESTIONS[data.weakest.key] || [];
+    if (list.length > 1) {
+      if (box) box.innerHTML = '<div style="font-size:12px;color:var(--ink-dim);">⏳ 正在换题...</div>';
+      await generateWeakSpotQuestion(data.weakest.key, true);
+      renderWeakSpot();
+      toast('已换成本地题库下一道题（共 ' + list.length + ' 道，轮完才重复）；配置 Key 后由 DeepSeek 生成新题');
+      return;
+    }
     toast('未配置 DeepSeek Key，当前为本地题库示例题；配置 Key 后“换一题”由 DeepSeek 生成新题');
     return;
   }
   S('weakspot_q', null);
-  const box = document.getElementById('weakspot-question');
   if (box) box.innerHTML = '<div style="font-size:12px;color:var(--ink-dim);">⏳ DeepSeek 正在出新题...</div>';
   renderWeakSpot();
 }
