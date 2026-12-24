@@ -11,7 +11,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0a0f'/><text x='50' y='68' font-size='58' text-anchor='middle'>⏳</text></svg>">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0a0f'/><text x='50' y='68' font-size='58' text-anchor='middle'>⏳</text></svg>">
-<title>考研督学 · 天大×港理工 · 380+</title>
+<title>考研督学 · 应用统计 396+432 · 冲山大稳广财</title>
+<meta name="description" content="2028届应用统计考研督学：政治+英语二+396经济类综合+432统计学，冲山东大学360-365，稳广东财经大学350。打卡、统计、AI评分与答疑。">
 <style>
 /* ============================================================
    Strive · Art Direction · 暗金墨色
@@ -316,8 +317,8 @@ h2 { font-size: 15px; font-weight: 400; letter-spacing: 0.08em; color: var(--ink
 .progress-label { font-size: 12px; min-width: 80px; letter-spacing: 0.06em; color: var(--ink-dim); }
 .progress-track { flex: 1; height: 2px; background: var(--line); position: relative; }
 .progress-fill { height: 100%; position: absolute; left: 0; top: 0; transition: width 0.5s; }
-.progress-fill.math { background: var(--gold); }
-.progress-fill.cs { background: var(--rust); }
+.progress-fill.k396 { background: var(--gold); }
+.progress-fill.k432 { background: var(--rust); }
 .progress-fill.eng { background: #7a9e7e; }
 .progress-fill.pol { background: #8b6b5a; }
 .progress-val { font-size: 12px; font-family: var(--mono); color: var(--ink-dim); min-width: 36px; text-align: right; }
@@ -791,6 +792,31 @@ body::before {
   #particles { display: none; }
 }
 
+
+/* ---- 目标卡（2026-12-24 新增：396+432 定版） ---- */
+.goal-card { border-color: rgba(201,169,110,0.35); animation: none; }
+.goal-schools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.goal-school { padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.goal-school .tier { font-size: 11px; letter-spacing: 0.12em; color: var(--gold); }
+.goal-school .name { font-size: 17px; margin: 4px 0 2px; }
+.goal-school .score { font-family: var(--mono); font-size: 22px; color: var(--gold-burn); }
+.goal-school .sub { font-size: 11px; color: var(--ink-dim); line-height: 1.6; }
+.score-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-bottom: 14px; }
+.score-bar .sb-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.score-bar .sb-head b { font-family: var(--mono); font-weight: 400; color: var(--gold-burn); }
+.score-bar .track { height: 6px; background: rgba(240,236,228,0.08); border-radius: 3px; overflow: hidden; }
+.score-bar .fill { height: 100%; background: var(--gold); border-radius: 3px; }
+.stage-axis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.stage-node { padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 11px; line-height: 1.6; color: var(--ink-dim); }
+.stage-node .st-name { font-size: 13px; color: var(--ink); }
+.stage-node.active { border-color: var(--gold); color: var(--ink); background: rgba(201,169,110,0.07); }
+.stage-node.active .st-name { color: var(--gold-burn); }
+.goal-note { font-size: 11px; color: var(--ink-dim); line-height: 1.8; }
+.goal-note b { color: var(--gold-burn); font-weight: 400; }
+@media (max-width: 620px) {
+  .goal-schools, .score-bars { grid-template-columns: 1fr; }
+  .stage-axis { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
@@ -798,10 +824,38 @@ body::before {
 
 <div class="header">
   <h1>考研督学</h1>
-  <div class="tagline">天大 × 港理工 · 深圳未来技术学院 · 目标 380 · 2027.12.25</div>
+  <div class="tagline">应用统计专硕 · 冲山东大学 360–365 / 稳广东财经大学 350 · 2027 年 12 月初试</div>
 </div>
 
 <div class="countdown-strip" id="countdown"></div>
+
+<!-- 目标卡：2026-12-22 定版 396 山大冲 / 广财稳 -->
+<div class="card section goal-card" id="goal-card">
+  <h2>🎯 考研目标 · 应用统计专硕 <span style="font-size:10px;color:var(--ink-dim);">（政治 + 英语二 + 396 + 432 · 同卷双线，10 月按模考定校）</span></h2>
+  <div class="goal-schools">
+    <div class="goal-school">
+      <div class="tier">冲 · 主攻</div>
+      <div class="name">山东大学 · 应用统计</div>
+      <div class="score">360–365</div>
+      <div class="sub">金融研究院 · 985 · 济南</div>
+    </div>
+    <div class="goal-school">
+      <div class="tier">稳 · 保底</div>
+      <div class="name">广东财经大学 · 应用统计</div>
+      <div class="score">350</div>
+      <div class="sub">广州 · 与山大同科目，无损切换</div>
+    </div>
+  </div>
+  <div class="score-bars">
+    <div class="score-bar"><div class="sb-head"><span>📜 政治（满分100）</span><b>65</b></div><div class="track"><div class="fill" style="width:65%"></div></div></div>
+    <div class="score-bar"><div class="sb-head"><span>🌐 英语二（满分100）</span><b>70–72</b></div><div class="track"><div class="fill" style="width:71%"></div></div></div>
+    <div class="score-bar"><div class="sb-head"><span>∫ 396 经综（满分150 · 数70/逻40/写40）</span><b>115–118</b></div><div class="track"><div class="fill" style="width:78%"></div></div></div>
+    <div class="score-bar"><div class="sb-head"><span>◇ 432 统计学（满分150）</span><b>110</b></div><div class="track"><div class="fill" style="width:73%"></div></div></div>
+  </div>
+  <div class="stage-axis" id="stage-axis"></div>
+  <div class="goal-note" id="goal-note"></div>
+</div>
+
 
 <!-- 顶部标签导航 -->
 <div class="tab-nav">
@@ -889,64 +943,56 @@ body::before {
   <div class="drawer-body">
     <div id="drawer-stale-alert" style="display:none;padding:10px 14px;margin-bottom:10px;border:1px solid var(--rust);border-radius:6px;font-size:12px;color:var(--rust);line-height:1.6;"></div>
 
-    <!-- 数学一 -->
     <div class="resource-subject">
-      <div class="resource-subject-label">∫ 数学一</div>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=武忠祥 高等数学 0基础" target="_blank" data-res="math_wu" onclick="trackClick(this)"><span class="r-num">1</span> 武忠祥 · 高数0基础<span class="r-views">2454万播放</span><span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1Zvw5eAExX/" target="_blank" data-res="math_zhang30" onclick="trackClick(this)"><span class="r-num">2</span> 张宇 · 2027基础30讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=汤家凤 考研数学 零基础 完整版" target="_blank" data-res="math_tang" onclick="trackClick(this)"><span class="r-num">3</span> 汤家凤 · 零基础完整版<span class="r-views">2195万播放</span><span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1Yx4y197kp/" target="_blank" data-res="math_li" onclick="trackClick(this)"><span class="r-num">4</span> 李永乐 · 线代全程班<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=周洋鑫 2027 考研数学" target="_blank" data-res="math_zhou" onclick="trackClick(this)"><span class="r-num">5</span> 周洋鑫 · 笑过全程班<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=宋浩 线性代数 完整版" target="_blank" data-res="math_song_linear" onclick="trackClick(this)"><span class="r-num">6</span> 宋浩 · 线性代数精讲<span class="r-views">千万播放</span><span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=方浩 概率统计 基础班" target="_blank" data-res="math_fang_prob" onclick="trackClick(this)"><span class="r-num">7</span> 方浩 · 概率统计基础+强化<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=余炳森 概率论 考研" target="_blank" data-res="math_yu_prob" onclick="trackClick(this)"><span class="r-num">8</span> 余炳森 · 概率论精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=张宇 1000题 逐题精讲" target="_blank" data-res="math_zhang1000" onclick="trackClick(this)"><span class="r-num">9</span> 张宇 · 1000题逐题精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=宋浩 概率论 完整版" target="_blank" data-res="math_song_prob" onclick="trackClick(this)"><span class="r-num">10</span> 宋浩 · 概率论精讲<span class="r-views">千万播放</span><span class="r-tag bilibili">B站</span></a>
+      <div class="resource-subject-label">∫ 396 数学基础</div>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=刘纬宇 396 数学 基础" target="_blank" data-res="m396_liuweiyu" onclick="trackClick(this)"><span class="r-num">1</span> 刘纬宇 · 396数学基础课<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=周洋鑫 考研数学 高数" target="_blank" data-res="m396_zhou" onclick="trackClick(this)"><span class="r-num">2</span> 周洋鑫 · 高数精讲（396考纲章节）<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=宋浩 高等数学 完整版" target="_blank" data-res="m396_song" onclick="trackClick(this)"><span class="r-num">3</span> 宋浩 · 高等数学/线性代数<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=武忠祥 高等数学 0基础" target="_blank" data-res="m396_wu" onclick="trackClick(this)"><span class="r-num">4</span> 武忠祥 · 高数0基础<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=396 数学 真题 精讲" target="_blank" data-res="m396_zhenti" onclick="trackClick(this)"><span class="r-num">5</span> 396数学真题精讲<span class="r-tag bilibili">B站</span></a>
     </div>
 
-    <!-- 408专业课 -->
     <div class="resource-subject">
-      <div class="resource-subject-label">◇ 408 计算机专业课</div>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1RoSRBiETj/" target="_blank" data-res="cs_wd_all" onclick="trackClick(this)"><span class="r-num">1</span> 王道 · 408领学班 四科全<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1nh411U71K/" target="_blank" data-res="cs_hkd_net" onclick="trackClick(this)"><span class="r-num">2</span> 湖科大教书匠 · 计算机网络<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.icourse163.org/course/HIT-1001527001" target="_blank" data-res="cs_hit_cpu" onclick="trackClick(this)"><span class="r-num">3</span> 哈工大刘宏伟 · 计组原理<span class="r-tag mooc">Mooc</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1bAF6zCEUG/" target="_blank" data-res="cs_wd_ds" onclick="trackClick(this)"><span class="r-num">4</span> 王道 · 数据结构精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=王道 操作系统 2027" target="_blank" data-res="cs_wd_os" onclick="trackClick(this)"><span class="r-num">5</span> 王道 · 操作系统完整课程<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=B姐 bok 408 计算机 强化" target="_blank" data-res="cs_bok" onclick="trackClick(this)"><span class="r-num">6</span> B姐(bok) · 408思维导图强化<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.icourse163.org/course/USTC-1002531006" target="_blank" data-res="cs_ustc_os" onclick="trackClick(this)"><span class="r-num">7</span> 中国科大 · 操作系统原理<span class="r-tag mooc">Mooc</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=率辉 天勤 数据结构 2027" target="_blank" data-res="cs_tianqin" onclick="trackClick(this)"><span class="r-num">8</span> 天勤率辉 · 数据结构精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=青岛大学 王卓 数据结构" target="_blank" data-res="cs_wangzhuo" onclick="trackClick(this)"><span class="r-num">9</span> 青岛大学王卓 · 数据结构<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=408 计组 王道 咸鱼 2027" target="_blank" data-res="cs_wd_cpu" onclick="trackClick(this)"><span class="r-num">10</span> 王道咸鱼 · 计组精讲<span class="r-tag bilibili">B站</span></a>
+      <div class="resource-subject-label">🧩 396 逻辑</div>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=李焕 逻辑 基础 强化" target="_blank" data-res="logic_lihuan" onclick="trackClick(this)"><span class="r-num">1</span> 李焕 · 逻辑基础/强化<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=王诚 论证逻辑" target="_blank" data-res="logic_wangcheng" onclick="trackClick(this)"><span class="r-num">2</span> 王诚 · 论证逻辑<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=赵鑫全 形式逻辑" target="_blank" data-res="logic_zhaoxinquan" onclick="trackClick(this)"><span class="r-num">3</span> 赵鑫全 · 形式逻辑<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=396 逻辑 真题 讲解" target="_blank" data-res="logic_zhenti" onclick="trackClick(this)"><span class="r-num">4</span> 396/199逻辑真题串讲<span class="r-tag bilibili">B站</span></a>
     </div>
 
-    <!-- 英语一 -->
     <div class="resource-subject">
-      <div class="resource-subject-label">🌐 英语一</div>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1aT411n7wG/" target="_blank" data-res="eng_tangchi" onclick="trackClick(this)"><span class="r-num">1</span> 唐迟 · 阅读方法论<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=颉斌斌 66句 长难句 完整版" target="_blank" data-res="eng_jie66" onclick="trackClick(this)"><span class="r-num">2</span> 颉斌斌 · 66句长难句精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1ShSoBwEAL/" target="_blank" data-res="eng_grammar3" onclick="trackClick(this)"><span class="r-num">3</span> 田静+刘晓艳+颉斌斌 语法课<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=Monkey老师 百句实战 长难句" target="_blank" data-res="eng_monkey" onclick="trackClick(this)"><span class="r-num">4</span> Monkey · 长难句百句实战<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=石雷鹏 考研作文 免费" target="_blank" data-res="eng_shilei" onclick="trackClick(this)"><span class="r-num">5</span> 石雷鹏 · 作文功能句<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=唐静 考研翻译 免费课" target="_blank" data-res="eng_tangjing" onclick="trackClick(this)"><span class="r-num">6</span> 唐静 · 翻译精讲课<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=易熙人 完形填空 真题讲解" target="_blank" data-res="eng_yixiren" onclick="trackClick(this)"><span class="r-num">7</span> 易熙人 · 完形真题精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=刘琦 新题型 英一" target="_blank" data-res="eng_liuqi" onclick="trackClick(this)"><span class="r-num">8</span> 刘琦 · 新题型方法论<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=潘赟 作文 九宫格" target="_blank" data-res="eng_panyun" onclick="trackClick(this)"><span class="r-num">9</span> 潘赟 · 九宫格作文法<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=柴荣 考研英语 阅读 真题" target="_blank" data-res="eng_chairong" onclick="trackClick(this)"><span class="r-num">10</span> 柴荣 · 阅读真题精讲<span class="r-tag bilibili">B站</span></a>
+      <div class="resource-subject-label">✍️ 396 写作</div>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=王诚 论证有效性分析" target="_blank" data-res="write_wangcheng" onclick="trackClick(this)"><span class="r-num">1</span> 王诚 · 论证有效性分析<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=张乃心 396 写作" target="_blank" data-res="write_zhangnaixin" onclick="trackClick(this)"><span class="r-num">2</span> 张乃心 · 写作模板<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=396 论说文 素材" target="_blank" data-res="write_lunshuo" onclick="trackClick(this)"><span class="r-num">3</span> 论说文审题立意与素材<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=396 写作 真题 范文" target="_blank" data-res="write_zhenti" onclick="trackClick(this)"><span class="r-num">4</span> 396写作真题范文拆解<span class="r-tag bilibili">B站</span></a>
     </div>
 
-    <!-- 政治 -->
     <div class="resource-subject">
-      <div class="resource-subject-label">📜 政治</div>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=徐涛 考研政治 强化班 完整版" target="_blank" data-res="pol_xutao" onclick="trackClick(this)"><span class="r-num">1</span> 徐涛 · 强化班完整版<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=腿姐 2027 考研政治 技巧班" target="_blank" data-res="pol_tuijie" onclick="trackClick(this)"><span class="r-num">2</span> 腿姐 · 选择题技巧班<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=肖秀荣 1000题 精讲 逐题" target="_blank" data-res="pol_xiao1000" onclick="trackClick(this)"><span class="r-num">3</span> 肖秀荣 · 1000题逐题精讲<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=苏一 肖1000 带背 2027" target="_blank" data-res="pol_suyi" onclick="trackClick(this)"><span class="r-num">4</span> 苏一 · 肖1000带刷+背诵<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=张修齐 考研政治 肖1000 使用" target="_blank" data-res="pol_zhangxiu" onclick="trackClick(this)"><span class="r-num">5</span> 张修齐 · 肖1000使用指南<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV11r5p6CEgr/" target="_blank" data-res="pol_3in1" onclick="trackClick(this)"><span class="r-num">6</span> 徐涛+腿姐+肖秀荣 三合一<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://www.bilibili.com/video/BV1ZCnfegEHX/" target="_blank" data-res="pol_80plan" onclick="trackClick(this)"><span class="r-num">7</span> 政治80+ · 全程复习规划<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=米鹏 考研政治 全程班" target="_blank" data-res="pol_mipeng" onclick="trackClick(this)"><span class="r-num">8</span> 米鹏 · 有道全程班<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=空卡 考研政治 带背" target="_blank" data-res="pol_kongka" onclick="trackClick(this)"><span class="r-num">9</span> 空卡 · 政治带背速记<span class="r-tag bilibili">B站</span></a>
-      <a class="resource-link" href="https://search.bilibili.com/all?keyword=大牙 考研政治 选择题 技巧" target="_blank" data-res="pol_daya" onclick="trackClick(this)"><span class="r-num">10</span> 大牙 · 选择题速成技巧<span class="r-tag bilibili">B站</span></a>
+      <div class="resource-subject-label">◇ 432 统计学</div>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=贾俊平 统计学 精讲" target="_blank" data-res="k432_jia" onclick="trackClick(this)"><span class="r-num">1</span> 贾俊平《统计学》逐章精讲<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=茆诗松 概率论 数理统计" target="_blank" data-res="k432_mao" onclick="trackClick(this)"><span class="r-num">2</span> 茆诗松《概率论与数理统计》<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=方浩 概率统计 基础班" target="_blank" data-res="k432_fang" onclick="trackClick(this)"><span class="r-num">3</span> 方浩 · 概率统计基础+强化<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=余炳森 概率论 考研" target="_blank" data-res="k432_yu" onclick="trackClick(this)"><span class="r-num">4</span> 余炳森 · 概率论精讲<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=432 统计学 真题" target="_blank" data-res="k432_zhenti" onclick="trackClick(this)"><span class="r-num">5</span> 432统计学真题专题<span class="r-tag bilibili">B站</span></a>
+    </div>
+
+    <div class="resource-subject">
+      <div class="resource-subject-label">🌐 英语二</div>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=唐迟 英语二 阅读" target="_blank" data-res="eng_tangchi2" onclick="trackClick(this)"><span class="r-num">1</span> 唐迟 · 英语二阅读方法论<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=颉斌斌 66句 长难句" target="_blank" data-res="eng_jie66" onclick="trackClick(this)"><span class="r-num">2</span> 颉斌斌 · 66句长难句精讲<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=石雷鹏 英语二 作文" target="_blank" data-res="eng_shilei2" onclick="trackClick(this)"><span class="r-num">3</span> 石雷鹏 · 英语二作文功能句<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=刘琦 英语二 新题型" target="_blank" data-res="eng_liuqi2" onclick="trackClick(this)"><span class="r-num">4</span> 刘琦 · 英语二新题型<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=英语二 真题 精读" target="_blank" data-res="eng_zhenti2" onclick="trackClick(this)"><span class="r-num">5</span> 英语二真题精读<span class="r-tag bilibili">B站</span></a>
+    </div>
+
+    <div class="resource-subject">
+      <div class="resource-subject-label">📜 政治（2027年7月主刷）</div>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=徐涛 考研政治 强化班" target="_blank" data-res="pol_xutao" onclick="trackClick(this)"><span class="r-num">1</span> 徐涛 · 强化班完整版<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=腿姐 考研政治 技巧班" target="_blank" data-res="pol_tuijie" onclick="trackClick(this)"><span class="r-num">2</span> 腿姐 · 选择题技巧班<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=肖秀荣 1000题 精讲" target="_blank" data-res="pol_xiao1000" onclick="trackClick(this)"><span class="r-num">3</span> 肖秀荣 · 1000题逐题精讲<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=苏一 肖1000 带背" target="_blank" data-res="pol_suyi" onclick="trackClick(this)"><span class="r-num">4</span> 苏一 · 肖1000带刷+背诵<span class="r-tag bilibili">B站</span></a>
+      <a class="resource-link" href="https://search.bilibili.com/all?keyword=肖八 肖四 精讲" target="_blank" data-res="pol_xiaosi" onclick="trackClick(this)"><span class="r-num">5</span> 肖八肖四冲刺精讲<span class="r-tag bilibili">B站</span></a>
     </div>
   </div>
   <div class="drawer-footer">
@@ -1038,12 +1084,12 @@ body::before {
 <!-- Tab 4: AI 答疑 -->
 <div class="tab-panel" id="tab-qa">
   <div class="card section">
-    <h2>💬 AI 考研答疑 <span style="font-size:10px;color:var(--ink-dim);">（DeepSeek · 数一/408/英一/政治）</span></h2>
+    <h2>💬 AI 考研答疑 <span style="font-size:10px;color:var(--ink-dim);">（DeepSeek · 396/432/英二/政治）</span></h2>
     <div class="chat-container">
       <div class="chat-messages" id="chat-messages">
         <div class="chat-msg ai">
           <div class="chat-msg-label">🤖 AI 导师</div>
-          <div class="chat-bubble">你好！我是你的考研AI导师。数学一、408专业课、英语一、政治，任何问题都可以问我。<br><br>试试问：<br>• "求极限的常用方法有哪些？"<br>• "KMP算法 next 数组怎么求？"<br>• "英语阅读理解怎么提高正确率？"<br>• "马原的剩余价值率怎么算？"</div>
+          <div class="chat-bubble">你好！我是你的考研AI导师。396经综（数学/逻辑/写作）、432统计学、英语二、政治，任何问题都可以问我。<br><br>试试问：<br>• "396数学求极限的常用方法有哪些？"<br>• "假设检验的两类错误怎么区分？"<br>• "英语二阅读理解怎么提高正确率？"<br>• "论证有效性分析怎么找逻辑漏洞？"</div>
         </div>
       </div>
       <div class="chat-typing" id="chat-typing">⏳ AI 正在思考...</div>
@@ -1071,7 +1117,7 @@ body::before {
   <div class="chat-messages" id="chat-popup-messages">
     <div class="chat-msg ai">
       <div class="chat-msg-label">🤖 AI 导师</div>
-      <div class="chat-bubble">有什么学习问题尽管问！<br>数学/408/英语/政治都可以。</div>
+      <div class="chat-bubble">有什么学习问题尽管问！<br>396/432/英二/政治都可以。</div>
     </div>
   </div>
   <div class="chat-typing" id="chat-popup-typing">⏳ AI 思考中...</div>
@@ -1223,31 +1269,33 @@ animate();
 const EXAM = new Date(2027, 11, 25, 8, 30, 0);
 
 const CHECK_ITEMS = [
-  { id:'words', icon:'📖', label:'背单词', target:'200+ 词' },
-  { id:'math', icon:'∫', label:'数学', target:'4 小时' },
-  { id:'cs', icon:'◇', label:'408 专业课', target:'4 小时' },
-  { id:'eng', icon:'🌐', label:'英语', target:'2 小时' },
-  { id:'review', icon:'◎', label:'复盘 + 列计划', target:'30 分钟' },
+  { id:'m396', icon:'∫', label:'396 数学', target:'2 小时' },
+  { id:'k432', icon:'◇', label:'432 统计学', target:'1.5 小时' },
+  { id:'eng', icon:'🌐', label:'英语二', target:'1.5 小时 · 单词100+阅读' },
+  { id:'lw', icon:'🧩', label:'逻辑 / 写作', target:'0.5 小时' },
+  { id:'review', icon:'◎', label:'复盘 + 列计划', target:'15 分钟' },
 ];
+// 政治 2027 年 7 月启动后自动加入每日打卡（此前不计入完成率）
+if (new Date() >= new Date(2027, 6, 1)) {
+  CHECK_ITEMS.splice(4, 0, { id:'pol', icon:'📜', label:'政治', target:'1 小时' });
+}
 
 const PROGRESS_ITEMS = [
-  { key:'math', label:'数学一', cls:'math' },
-  { key:'cs', label:'408 专业课', cls:'cs' },
-  { key:'eng', label:'英语一', cls:'eng' },
+  { key:'k396', label:'396 经综', cls:'k396' },
+  { key:'k432', label:'432 统计学', cls:'k432' },
+  { key:'eng', label:'英语二', cls:'eng' },
   { key:'pol', label:'政治', cls:'pol' },
 ];
 
 const QUOTES = [
-  '双非二本四级没过。<em>这是你的起点，不是终点。</em>',
-  '和你竞争的人，<em>现在正在刷数学一。</em>',
-  '四级没过的人考研英语一 65+，<em>你做得到吗？你敢做吗？</em>',
-  '一张考研卷，两个学位。<em>机会就在那里，拿不拿得到看你自己。</em>',
-  '深圳未来技术学院第一届硕士，<em>不卷你卷谁？</em>',
-  '408 四本书，<em>每一页都是你翻盘的武器。</em>',
+  '把大数据思维用在备考上：<em>每天 5.5 小时稳定输入，就是对抗方差的最优估计。</em>',
+  '冲山大见上限，稳广财守底线。<em>同卷双线，考前只管把分数打穿。</em>',
+  '396 拼的是稳准快，432 考的是真功底。<em>今天多推一道茆诗松，考场少留一分遗憾。</em>',
+  '课多日守住数英 3 小时底线，<em>不断档本身就是长期主义的复利。</em>',
+  '统计学相信大数定律：<em>每一页《396一本通》、每一篇英二精读，终会收敛到 365。</em>',
+  '大数据背景不是跨考包袱，<em>是理解统计建模的底座，是 432 的得分底气。</em>',
+  '拒绝无效感动，<em>用可量化的题量与复盘，换一纸录取通知书。</em>',
   '忍受自律的痛苦，<em>还是忍受后悔的痛苦？</em>',
-  '你现在的对手是 370 分，<em>不是身边的任何人。</em>',
-  '四门课，十八个月。<em>一次机会。把它攥紧。</em>',
-  '别人在刷抖音，你在刷张宇。<em>一年后，差距就是 985 双证。</em>',
 ];
 
 // ── 工具 ──────────────────────────────
@@ -1275,13 +1323,71 @@ function toggleSettings() {
 
 // ── 倒计时 ─────────────────────────────
 function renderCountdown() {
-  const d = Math.max(0, Math.ceil((EXAM - new Date()) / 86400000));
+  const now = new Date();
+  const d = Math.max(0, Math.ceil((EXAM - now) / 86400000));
+  const months = Math.max(0, Math.round(d / 30.4));
   document.getElementById('countdown').innerHTML = `
-    <div class="cell"><div class="num">${d}</div><div class="lbl">天</div></div>
-    <div class="cell"><div class="num">380</div><div class="lbl">目标分</div></div>
-    <div class="cell"><div class="num">18</div><div class="lbl">个月</div></div>
-    <div class="cell"><div class="num">双证</div><div class="lbl">天大+港理工</div></div>
+    <div class="cell"><div class="num">${d}</div><div class="lbl">天到初试*</div></div>
+    <div class="cell"><div class="num">360–365</div><div class="lbl">冲山大目标分</div></div>
+    <div class="cell"><div class="num">约${months}</div><div class="lbl">个月</div></div>
+    <div class="cell"><div class="num">350</div><div class="lbl">稳广财保底分</div></div>
   `;
+}
+
+// ── 目标卡：阶段轴 + 里程碑（按日期自动判定） ──
+const STAGES = [
+  { name:'基础', range:'2027.1–3', start:new Date(2027,0,1), end:new Date(2027,3,1),
+    tasks:'396高数一轮 · 形式逻辑入门 · 英二单词+精读 · 432贾俊平+茆诗松一轮' },
+  { name:'强化', range:'2027.4–6', start:new Date(2027,3,1), end:new Date(2027,6,1),
+    tasks:'396二轮+逻辑一轮 · 432二轮+真题风格题 · 补数分线代备复试' },
+  { name:'冲刺前', range:'2027.7–9', start:new Date(2027,6,1), end:new Date(2027,9,1),
+    tasks:'政治1000题启动 · 写作模板+逻辑二轮 · 9月目录定版+模考定校' },
+  { name:'冲刺', range:'2027.10–12', start:new Date(2027,9,1), end:new Date(2027,11,26),
+    tasks:'每周1套396+1套432模拟 · 肖八肖四 · 10月报名' },
+];
+function renderGoalCard() {
+  const now = new Date();
+  const axis = document.getElementById('stage-axis');
+  const note = document.getElementById('goal-note');
+  if (!axis || !note) return;
+  axis.innerHTML = STAGES.map(st => {
+    const active = now >= st.start && now < st.end;
+    return `<div class="stage-node${active ? ' active' : ''}"><div class="st-name">${st.name} <span style="font-size:10px;color:var(--ink-dim)">${st.range}</span></div>${st.tasks}</div>`;
+  }).join('');
+  let stageText;
+  if (now < STAGES[0].start) stageText = `当前：<b>启航预热期</b>，距 2027 年 1 月基础阶段还有 ${Math.ceil((STAGES[0].start - now) / 86400000)} 天；先把 396 高数与英二单词的节奏跑起来。`;
+  else if (now >= EXAM) stageText = '初试已结束，立即转入复试准备：概率数理笔试 + 数分/线代面试抽问。';
+  else {
+    const cur = STAGES.find(st => now >= st.start && now < st.end);
+    stageText = cur ? `当前：<b>${cur.name}阶段（${cur.range}）</b>。` : '';
+  }
+  const gates = [
+    { date:new Date(2027,2,1), text:'2027.3–4 复核山东大学分数线' },
+    { date:new Date(2027,8,1), text:'2027.9 招生目录定版 + 模考定校' },
+    { date:new Date(2027,9,1), text:'2027.10 正式报名' },
+  ];
+  const next = gates.find(g => now < g.date);
+  const gateText = next ? `下一里程碑：<b>${next.text}</b>（约 ${Math.ceil((next.date - now) / 86400000)} 天后）。` : '';
+  note.innerHTML = `${stageText}${gateText}<br>每日节奏 <b>5.5 小时</b>（396数学2h + 432 1.5h + 英二1.5h + 逻辑/写作0.5h），课多日保底数学+英语 3 小时，政治 7 月启动。配套《396一本通》网页版建设中。*初试日期暂按 2027-12-25 估算，以研招网公告为准。`;
+}
+
+// ── 旧目标数据归档（一次性，不删旧键） ──
+function migrateLegacyData() {
+  if (S('schema_ver') === '2027-stat-v1') return;
+  try {
+    const legacy = {
+      archivedAt: today(),
+      prog_math: S('prog_math') || 0,
+      prog_cs: S('prog_cs') || 0,
+      prog_ai_estimate: S('prog_ai_estimate') || null,
+    };
+    if (legacy.prog_math || legacy.prog_cs || legacy.prog_ai_estimate) {
+      S('archive_v1', legacy); // 先完整归档（含旧进度估算），再清空重估；旧键本身不删
+      S('prog_ai_estimate', null);
+      setTimeout(() => toast('已切换 396+432 新目标，旧数一/408 数据已归档保留'), 600);
+    }
+    S('schema_ver', '2027-stat-v1'); // 归档成功后才打标记，失败下次重试
+  } catch (e) { /* 存储异常时不打标记，下次加载重试迁移 */ }
 }
 
 // ── 打卡 ───────────────────────────────
@@ -1327,8 +1433,8 @@ function renderProgress() {
 }
 
 function renderProgressBars(data, container) {
-  const labels = { math: '数学一', cs: '408专业课', eng: '英语一', pol: '政治' };
-  const colors = { math: 'var(--gold)', cs: 'var(--rust)', eng: '#7a9e7e', pol: '#8b6b5a' };
+  const labels = { k396: '396 经综', k432: '432 统计学', eng: '英语二', pol: '政治', math: '数学一（旧）', cs: '408（旧）' };
+  const colors = { k396: 'var(--gold)', k432: 'var(--rust)', eng: '#7a9e7e', pol: '#8b6b5a', math: 'var(--gold)', cs: 'var(--rust)' };
   container.innerHTML = Object.entries(data).map(([k, v]) => {
     const pct = Math.min(100, Math.max(0, parseInt(v) || 0));
     return `
@@ -1363,16 +1469,16 @@ async function estimateProgressWithAI() {
   const currentProg = {};
   PROGRESS_ITEMS.forEach(p => { currentProg[p.key] = S('prog_' + p.key) || 0; });
 
-  const prompt = `你是考研进度分析师。学生目标380分（天大×港理工），考试2027.12.25。
+  const prompt = `你是考研进度分析师。学生目标：应用统计专硕，冲山东大学360-365分、稳广东财经大学350分，科目政治+英语二+396经综+432统计学，考试2027年12月（暂按12.25）。
 
 当前手动记录的进度：${JSON.stringify(currentProg)}
 最近14天汇报数据：${JSON.stringify(recentReports).slice(0, 2000)}
 
 请根据汇报频率、评分趋势、各科反馈，估算当前各科真实进度(0-100%)，返回严格JSON：
 {
-  "math": 25, "math_note": "基础阶段，高数上册过半",
-  "cs": 15, "cs_note": "数据结构刚起步，计组未开始",
-  "eng": 30, "eng_note": "单词积累中，阅读刚开始",
+  "k396": 25, "k396_note": "基础阶段，高数一轮过半，逻辑刚入门",
+  "k432": 15, "k432_note": "贾俊平统计学起步，茆诗松概率论未开始",
+  "eng": 30, "eng_note": "单词积累中，阅读精读刚开始",
   "pol": 0, "pol_note": "未开始，7月后启动"
 }`;
 
@@ -1511,7 +1617,7 @@ async function autoGenerateReport() {
       body: JSON.stringify({
         model: getApiModel(),
         messages: [
-          { role: 'system', content: '你是一个诚实的考研学生，写每日学习汇报。用第一人称，语气真诚。' },
+          { role: 'system', content: '你是一个诚实的考研学生，备考应用统计专硕（396+432+英语二+政治），写每日学习汇报。用第一人称，语气真诚。' },
           { role: 'user', content: genPrompt },
         ],
         temperature: 0.8,
@@ -1563,7 +1669,7 @@ async function submitReport() {
   toast('正在提交 DeepSeek 评分...');
 
   try {
-    const systemPrompt = `你是一位严厉但公正的考研督学导师，专门为备考"天津大学×香港理工 深圳未来技术学院"的学生提供每日评分。目标分数：380分。考试日期：2027年12月25日。学生每天学习8小时。
+    const systemPrompt = `你是一位严厉但公正的考研督学导师，专门为备考应用统计专硕的学生提供每日评分。目标：冲山东大学360-365分（政治65+英二70-72+396经综115-118+432统计110）、稳广东财经大学350分。考试2027年12月（暂按12月25日）。学生每天学习约5.5小时（396数学2h+432 1.5h+英二1.5h+逻辑/写作0.5h），课多日保底数学+英语3小时；政治2027年7月才启动，此前未学政治不扣分。
 
 学生每天提交学习汇报，你需要：
 1. 综合打卡完成度和汇报内容质量打分（0-100）
@@ -1571,7 +1677,7 @@ async function submitReport() {
 3. 写一段鼓励但犀利的评语（2-3句话）
 4. 指出今天做得好的1-2个点
 5. 指出需要改进的1-2个点
-6. 给出明天的8小时学习时间分配方案
+6. 给出明天的5.5小时学习时间分配方案（课多日可降为3小时保底）
 7. 推荐明天应该看的网课老师（每科1位，结合今天的薄弱点）
 8. 对各科给出简短建议
 
@@ -1585,22 +1691,22 @@ async function submitReport() {
   "highlights": ["亮点1", "亮点2"],
   "problems": ["问题1"],
   "tomorrow_schedule": {
-    "total": "8小时",
-    "math": "3小时 · 张宇基础30讲",
-    "cs": "3小时 · 王道数据结构+计组",
-    "eng": "1.5小时 · 唐迟阅读方法论",
-    "pol": "0.5小时 · 今日不安排政治"
+    "total": "5.5小时",
+    "k396": "2.5小时 · 396数学高数一轮+逻辑形式逻辑",
+    "k432": "1.5小时 · 贾俊平统计学逐章推进",
+    "eng": "1.5小时 · 单词100+阅读精读1篇",
+    "pol": "今日不安排政治（7月启动）"
   },
   "tomorrow_courses": {
-    "math": "张宇 · 基础30讲第7-8讲",
-    "cs": "王道咸鱼 · 数据结构树与图",
-    "eng": "唐迟 · 阅读方法论04-05",
-    "pol": "徐涛 · 马原强化班第3讲"
+    "k396": "刘纬宇 · 396数学基础课",
+    "k432": "贾俊平统计学精讲",
+    "eng": "唐迟 · 英语二阅读方法论",
+    "pol": "徐涛 · 马原强化班（7月后）"
   },
   "subject_feedback": {
-    "math": "数学建议",
-    "cs": "408建议",
-    "eng": "英语建议",
+    "k396": "396经综建议",
+    "k432": "432统计学建议",
+    "eng": "英语二建议",
     "pol": "政治建议"
   }
 }`;
@@ -1685,17 +1791,17 @@ function showScore(data) {
 
   let detailHTML = '';
 
-  // 明日8小时时间表
+  // 明日学习时间表
   if (data.tomorrow_schedule) {
     detailHTML += '<div style="margin-top:4px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;">';
-    detailHTML += '<div style="font-size:12px;color:var(--gold);letter-spacing:0.06em;margin-bottom:8px;">⏰ 明日8小时学习计划</div>';
+    detailHTML += '<div style="font-size:12px;color:var(--gold);letter-spacing:0.06em;margin-bottom:8px;">⏰ 明日学习计划</div>';
     const s = data.tomorrow_schedule;
-    const labels = { math:'∫ 数学', cs:'◇ 408', eng:'🌐 英语', pol:'📜 政治' };
+    const labels = { k396:'∫ 396 经综', k432:'◇ 432 统计学', eng:'🌐 英语二', pol:'📜 政治', math:'∫ 数学（旧）', cs:'◇ 408（旧）' };
     Object.entries(s).forEach(([k, v]) => {
       if (k === 'total') return;
       if (v && v !== '0小时') detailHTML += `<div style="font-size:12px;color:var(--ink-dim);padding:3px 0;">${labels[k] || k}：<span style="color:var(--ink);">${v}</span></div>`;
     });
-    detailHTML += `<div style="font-size:11px;color:var(--gold-burn);margin-top:6px;">总计：${s.total || '8小时'}</div>`;
+    detailHTML += `<div style="font-size:11px;color:var(--gold-burn);margin-top:6px;">总计：${s.total || '5.5小时'}</div>`;
     detailHTML += '</div>';
   }
 
@@ -1703,7 +1809,7 @@ function showScore(data) {
   if (data.tomorrow_courses) {
     detailHTML += '<div style="margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;">';
     detailHTML += '<div style="font-size:12px;color:var(--gold);letter-spacing:0.06em;margin-bottom:6px;">📺 明天推荐看的网课</div>';
-    const cLabels = { math:'∫ 数学', cs:'◇ 408', eng:'🌐 英语', pol:'📜 政治' };
+    const cLabels = { k396:'∫ 396 经综', k432:'◇ 432 统计学', eng:'🌐 英语二', pol:'📜 政治', math:'∫ 数学（旧）', cs:'◇ 408（旧）' };
     Object.entries(data.tomorrow_courses).forEach(([k, v]) => {
       if (v) detailHTML += `<div style="font-size:12px;color:var(--ink-dim);padding:2px 0;">${cLabels[k] || k}：<span style="color:var(--ink);">${v}</span></div>`;
     });
@@ -1723,7 +1829,7 @@ function showScore(data) {
   }
   if (data.subject_feedback && Object.keys(data.subject_feedback).length) {
     detailHTML += '<div style="margin-top:8px;">📚 各科建议：</div>';
-    const labels = { math:'数学', cs:'408专业课', eng:'英语', pol:'政治' };
+    const labels = { k396:'396 经综', k432:'432 统计学', eng:'英语二', pol:'政治', math:'数学（旧）', cs:'408（旧）' };
     Object.entries(data.subject_feedback).forEach(([k, v]) => {
       if (v) detailHTML += `<span class="subject-tag">${labels[k] || k}: ${v}</span>`;
     });
@@ -1863,15 +1969,15 @@ async function generateMonthly() {
   toast('正在生成月度总结...');
 
   try {
-    const systemPrompt = `你是一位考研战略分析师，专门为备考"天津大学×香港理工 深圳未来技术学院"的学生提供月度分析。目标分数：380分（数学一+英语一+408计算机专业基础+政治）。考试日期：2027年12月25日。
+    const systemPrompt = `你是一位考研战略分析师，专门为备考应用统计专硕的学生提供月度分析。目标：冲山东大学360-365分、稳广东财经大学350分（政治+英语二+396经综+432统计学）。考试2027年12月（暂按12月25日）。阶段：2027.1-3基础、4-6强化、7-9冲刺前（政治7月启动）、10-12冲刺。
 
 请根据学生一个月的每日学习数据，生成深度月度总结报告。
 
 分析维度：
 1. 本月总体完成率、学习趋势（上升/下降/波动）
-2. 各科投入时间分布是否合理（数学40% + 408 35% + 英语15% + 政治10%为理想比例）
+2. 各科投入时间分布是否合理（基础/强化期理想比例：396约45% + 432约27% + 英二约27%，政治7月前为0属正常；冲刺期政治升至约20%）
 3. 学习习惯分析：是否有规律？是否有明显断档？
-4. 与目标380分的距离评估和学习节奏建议
+4. 与冲山大360-365/稳广财350目标的距离评估和学习节奏建议（3-4月提醒复核山大分数线，9月提醒模考定校）
 5. 下月具体战略：哪科加码、哪科调整方法
 6. 写一段有煽动力的月度总评（2-3句）
 
@@ -1882,9 +1988,9 @@ async function generateMonthly() {
   "avg_daily_score": 82,
   "trend": "稳中有升",
   "subject_analysis": {
-    "math": "数学一分析...",
-    "cs": "408专业课分析...",
-    "eng": "英语一分析...",
+    "k396": "396经综分析...",
+    "k432": "432统计学分析...",
+    "eng": "英语二分析...",
     "pol": "政治分析..."
   },
   "strengths": ["优势1", "优势2"],
@@ -1960,38 +2066,26 @@ function showMonthlySummary(data) {
 function getCourseLink(courseName, subject) {
   // 提取关键词搜索
   const keywordMap = {
-    '张宇': '张宇 2027 基础30讲',
+    '刘纬宇': '刘纬宇 396 数学 基础',
+    '周洋鑫': '周洋鑫 考研数学 高数',
+    '宋浩': '宋浩 高等数学 完整版',
     '武忠祥': '武忠祥 高数 0基础',
-    '汤家凤': '汤家凤 零基础 完整版',
-    '李永乐': '李永乐 线代 全程班',
-    '周洋鑫': '周洋鑫 2027 考研数学',
-    '宋浩': '宋浩 线性代数 完整版',
+    '李焕': '李焕 逻辑 基础 强化',
+    '王诚': '王诚 论证逻辑 写作',
+    '赵鑫全': '赵鑫全 形式逻辑',
+    '张乃心': '张乃心 396 写作',
+    '贾俊平': '贾俊平 统计学 精讲',
+    '茆诗松': '茆诗松 概率论 数理统计',
     '方浩': '方浩 概率统计 基础班',
     '余炳森': '余炳森 概率论 考研',
-    '王道': '王道 408 ' + (subject === 'cs' ? '领学班' : ''),
-    '咸鱼': '王道 408 数据结构 咸鱼',
-    '湖科大': '湖科大教书匠 计算机网络',
-    'B姐': 'B姐 bok 408 强化',
-    '天勤': '率辉 天勤 数据结构',
-    '唐迟': '唐迟 阅读方法论',
+    '唐迟': '唐迟 英语二 阅读',
     '颉斌斌': '颉斌斌 66句 长难句',
-    '田静': '田静 考研英语 长难句',
-    'Monkey': 'Monkey老师 百句实战 长难句',
-    '石雷鹏': '石雷鹏 考研作文 功能句',
-    '唐静': '唐静 考研翻译',
-    '易熙人': '易熙人 完形填空 真题',
-    '刘琦': '刘琦 新题型 英一',
-    '潘赟': '潘赟 作文 九宫格',
-    '柴荣': '柴荣 考研英语 阅读',
+    '石雷鹏': '石雷鹏 英语二 作文',
+    '刘琦': '刘琦 英语二 新题型',
     '徐涛': '徐涛 考研政治 强化班',
-    '腿姐': '腿姐 2027 考研政治 技巧班',
+    '腿姐': '腿姐 考研政治 技巧班',
     '肖秀荣': '肖秀荣 1000题 精讲',
     '苏一': '苏一 肖1000 带背',
-    '张修齐': '张修齐 考研政治',
-    '米鹏': '米鹏 考研政治 全程班',
-    '空卡': '空卡 考研政治 带背',
-    '大牙': '大牙 考研政治 选择题',
-    '刘宏伟': '哈工大 刘宏伟 计组',
   };
   let keyword = courseName;
   for (const [k, v] of Object.entries(keywordMap)) {
@@ -2037,14 +2131,14 @@ function renderAdviceFromReport(report, content) {
   html += `<div><div style="font-size:14px;color:var(--ink);">今日评分 · ${report.grade || '--'} 级</div>`;
   html += `<div style="font-size:12px;color:var(--ink-dim);">${report.comment || ''}</div></div></div>`;
   html += buildAdviceGrid(s, c);
-  html += `<div style="font-size:10px;color:var(--gold-burn);text-align:right;margin-top:8px;">每日学习 ${s.total || '8小时'}</div>`;
+  html += `<div style="font-size:10px;color:var(--gold-burn);text-align:right;margin-top:8px;">每日学习 ${s.total || '5.5小时'}</div>`;
   html += '<div style="text-align:center;margin-top:8px;"><button class="btn small" onclick="regenerateAdvice()">🔄 DeepSeek 刷新建议</button></div>';
   content.innerHTML = html;
 }
 
 function renderAdviceData(data, content) {
   let html = '<div style="text-align:center;margin-bottom:10px;">';
-  html += '<div style="font-size:24px;font-family:var(--mono);color:var(--gold);">8h</div>';
+  html += '<div style="font-size:24px;font-family:var(--mono);color:var(--gold);">5.5h</div>';
   html += '<div style="font-size:12px;color:var(--ink-dim);">每日学习时长目标</div></div>';
   if (data.painPoints) {
     html += `<div style="padding:8px 12px;margin-bottom:10px;border:1px solid rgba(201,169,110,0.3);border-radius:6px;font-size:11px;color:var(--gold-burn);text-align:center;">🎯 诊断薄弱点：${data.painPoints}</div>`;
@@ -2058,16 +2152,16 @@ function renderAdviceData(data, content) {
 }
 
 function buildAdviceGrid(schedule, courses, weakSubjects) {
-  const labels = { math: '∫ 数学', cs: '◇ 408', eng: '🌐 英语', pol: '📜 政治' };
-  const colors = { math: 'var(--gold)', cs: 'var(--rust)', eng: '#7a9e7e', pol: '#8b6b5a' };
+  const labels = { k396: '∫ 396 经综', k432: '◇ 432 统计学', eng: '🌐 英语二', pol: '📜 政治' };
+  const colors = { k396: 'var(--gold)', k432: 'var(--rust)', eng: '#7a9e7e', pol: '#8b6b5a', math: 'var(--gold)', cs: 'var(--rust)' };
   const defaults = {
-    math: { hrs: '3小时', course: '张宇基础30讲' },
-    cs: { hrs: '3小时', course: '王道数据结构+计组' },
-    eng: { hrs: '1.5小时', course: '唐迟阅读方法论' },
-    pol: { hrs: '0.5小时', course: '今日暂不安排政治' },
+    k396: { hrs: '2.5小时', course: '刘纬宇396数学基础课' },
+    k432: { hrs: '1.5小时', course: '贾俊平统计学精讲' },
+    eng: { hrs: '1.5小时', course: '唐迟英语二阅读方法论' },
+    pol: { hrs: '7月启动', course: '徐涛马原强化（7月后）' },
   };
   let html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
-  ['math', 'cs', 'eng', 'pol'].forEach(k => {
+  ['k396', 'k432', 'eng', 'pol'].forEach(k => {
     const hrs = (schedule && schedule[k]) ? schedule[k] : defaults[k].hrs;
     const course = (courses && courses[k]) ? courses[k] : defaults[k].course;
     const isWeak = weakSubjects && weakSubjects.includes(k);
@@ -2083,8 +2177,8 @@ function buildAdviceGrid(schedule, courses, weakSubjects) {
 
 function getFallbackAdvice() {
   return {
-    schedule: { math: '3小时', cs: '3小时', eng: '1.5小时', pol: '0.5小时' },
-    courses: { math: '张宇基础30讲', cs: '王道数据结构+计组', eng: '唐迟阅读方法论', pol: '徐涛马原强化' },
+    schedule: { k396: '2.5小时', k432: '1.5小时', eng: '1.5小时', pol: '7月启动' },
+    courses: { k396: '刘纬宇396数学基础课', k432: '贾俊平统计学精讲', eng: '唐迟英语二阅读方法论', pol: '徐涛马原强化（7月后）' },
     weakSubjects: [],
   };
 }
@@ -2096,7 +2190,7 @@ async function generateDailyAdvice() {
 
   const aiProg = S('prog_ai_estimate');
   const prog = (aiProg && aiProg.data) || {};
-  if (!prog.math) { PROGRESS_ITEMS.forEach(p => { prog[p.key] = S('prog_' + p.key) || 0; }); }
+  if (!prog.k396) { PROGRESS_ITEMS.forEach(p => { prog[p.key] = S('prog_' + p.key) || 0; }); }
   const weak = Object.entries(prog).filter(([k]) => !k.endsWith('_note')).sort((a, b) => (a[1]||0) - (b[1]||0)).map(e => e[0]);
   const resClicks = S('res_clicks') || {};
   const recentClicks = Object.entries(resClicks)
@@ -2120,7 +2214,7 @@ async function generateDailyAdvice() {
     .map(m => m.content.slice(0, 100))
     .join(' | ');
 
-  const prompt = `你是一位考研督学AI。学生目标：天大×港理工 380分。每日学习8小时。
+  const prompt = `你是一位考研督学AI。学生目标：应用统计专硕，冲山东大学360-365分、稳广东财经大学350分（政治+英语二+396经综+432统计学）。每日学习约5.5小时，政治2027年7月启动。
 
 当前数据：
 - 各科AI估算进度：${JSON.stringify(prog)}
@@ -2129,12 +2223,12 @@ async function generateDailyAdvice() {
 - 学生最近提问的问题：${recentQuestions || '暂无'}
 - AI最近回答摘要：${recentAnswers || '暂无'}
 
-请分析学生最近在问什么类型的题、卡在哪个知识点，然后量身定制今日8小时学习计划，返回严格JSON：
+请分析学生最近在问什么类型的题、卡在哪个知识点，然后量身定制今日5.5小时学习计划，返回严格JSON：
 {
-  "schedule": {"math":"3小时","cs":"3小时","eng":"1.5小时","pol":"0.5小时"},
-  "courses": {"math":"张宇基础30讲第X讲","cs":"王道数据结构第X章","eng":"唐迟阅读方法论第X课","pol":"今日暂不安排"},
-  "weakSubjects": ["cs"],
-  "painPoints": "学生最近卡在极限计算和KMP算法",
+  "schedule": {"k396":"2.5小时","k432":"1.5小时","eng":"1.5小时","pol":"今日暂不安排"},
+  "courses": {"k396":"刘纬宇396数学基础课","k432":"贾俊平统计学精讲","eng":"唐迟英语二阅读方法论","pol":"今日暂不安排"},
+  "weakSubjects": ["k432"],
+  "painPoints": "学生最近卡在极限计算和假设检验",
   "tip": "一句话学习建议"
 }
 
@@ -2142,7 +2236,7 @@ async function generateDailyAdvice() {
 - 根据提问内容判断学生卡在哪，优先攻克痛点
 - 薄弱科目（进度最低的）多分配时间
 - 课程名具体到章节，确保能搜到
-- 政治进度<30%时不安排
+- 2027年7月前不安排政治；7月后政治进度<30%时少安排
 - tip 简短有力，有煽动性
 - painPoints 一句话总结学生当前的知识薄弱点`;
 
@@ -2229,7 +2323,7 @@ async function sendChat() {
 
   try {
     const contextMessages = [
-      { role: 'system', content: '你是考研AI导师。学生目标：天大×港理工 380分（数一+408+英一+政治），考试2027.12.25。回答简洁准确，数学给步骤，408结合王道教材，英语给技巧+例句，政治结合肖秀荣/徐涛。用中文回答，专业术语保留英文。' },
+      { role: 'system', content: '你是考研AI导师。学生目标：应用统计专硕，冲山东大学360-365分、稳广东财经大学350分（政治65+英语二70-72+396经综115-118+432统计110），考试2027年12月。回答简洁准确：396数学按经综难度（重基础与速度）给步骤，逻辑给推理链，写作给模板要点，432结合贾俊平《统计学》与茆诗松《概率论与数理统计》，英语二给技巧+例句，政治结合肖秀荣/徐涛。用中文回答，专业术语保留英文。切勿套用数一或408口径。' },
       ...history.slice(-10).map(m => ({ role: m.role, content: m.content })),
     ];
 
@@ -2303,7 +2397,7 @@ async function sendChatPopup() {
 
   try {
     const contextMessages = [
-      { role: 'system', content: '你是考研AI导师。学生目标：天大×港理工 380分（数一+408+英一+政治），考试2027.12.25。回答简洁准确，数学给步骤，408结合王道教材，英语给技巧+例句，政治结合肖秀荣/徐涛。中文回答。' },
+      { role: 'system', content: '你是考研AI导师。学生目标：应用统计专硕，冲山东大学360-365分、稳广东财经大学350分（政治+英语二+396经综+432统计学），考试2027年12月。回答简洁准确：396数学给步骤，432结合贾俊平与茆诗松教材，英语二给技巧+例句，政治结合肖秀荣/徐涛。中文回答。切勿套用数一或408口径。' },
       ...history.slice(-10).map(m => ({ role: m.role, content: m.content })),
     ];
 
@@ -2538,8 +2632,8 @@ function drawSubjectChart(reports, dates, thisMonth) {
   const w = rect.width, h = 180;
   ctx.clearRect(0, 0, w, h);
 
-  const colors = { math: '#c9a96e', cs: '#b15533', eng: '#7a9e7e', pol: '#8b6b5a' };
-  const labels = { math: '数学', cs: '408', eng: '英语', pol: '政治' };
+  const colors = { k396: '#c9a96e', k432: '#b15533', eng: '#7a9e7e', pol: '#8b6b5a' };
+  const labels = { k396: '396', k432: '432', eng: '英语二', pol: '政治' };
 
   // 从AI估算或本地取进度
   const aiProg = S('prog_ai_estimate');
@@ -2593,16 +2687,16 @@ function drawResourceChart() {
   ctx.clearRect(0, 0, w, h);
 
   const clicks = S('res_clicks') || {};
-  const subjects = { math: 0, cs: 0, eng: 0, pol: 0 };
+  const subjects = { k396: 0, k432: 0, eng: 0, pol: 0 };
   Object.entries(clicks).forEach(([k, v]) => {
-    if (k.startsWith('math_')) subjects.math += v.count;
-    else if (k.startsWith('cs_')) subjects.cs += v.count;
+    if (k.startsWith('m396_') || k.startsWith('logic_') || k.startsWith('write_')) subjects.k396 += v.count;
+    else if (k.startsWith('k432_')) subjects.k432 += v.count;
     else if (k.startsWith('eng_')) subjects.eng += v.count;
     else if (k.startsWith('pol_')) subjects.pol += v.count;
   });
 
-  const colors = { math: '#c9a96e', cs: '#b15533', eng: '#7a9e7e', pol: '#8b6b5a' };
-  const labels = { math: '数学', cs: '408', eng: '英语', pol: '政治' };
+  const colors = { k396: '#c9a96e', k432: '#b15533', eng: '#7a9e7e', pol: '#8b6b5a' };
+  const labels = { k396: '396', k432: '432', eng: '英语二', pol: '政治' };
   const entries = Object.entries(subjects);
   const maxVal = Math.max(1, ...entries.map(e => e[1]));
 
@@ -2650,14 +2744,14 @@ function renderStaleResourceList() {
 //   给一句话原因、一门免费网课、一道 DeepSeek 练习题（带“换一题”）。
 // 算法（公开、可复核）：最弱科目 = AI 估算进度（strive_prog_*）最低的一科；
 // 进度相同时，按近 7 天汇报中提到该科的次数少者优先；再相同按
-// 数学一 → 408 → 英语一 → 政治的固定顺序。进度来自已有功能
+// 396 → 432 → 英语二 → 政治的固定顺序。进度来自已有功能
 // renderProgressBars 同步写入的 localStorage，汇报来自已有 strive_reports。
 // 不上传任何数据；Key 仍只存浏览器本地；无 Key 时用本地题库示例题并明确标注。
 // ══════════════════════════════════════════════════════════════
 const WEAKSPOT_SUBJECTS = [
-  { key: 'math', label: '数学一', course: '张宇基础30讲' },
-  { key: 'cs', label: '408 专业课', course: '王道数据结构+计组' },
-  { key: 'eng', label: '英语一', course: '唐迟阅读方法论' },
+  { key: 'k396', label: '396 经综', course: '刘纬宇396数学基础课' },
+  { key: 'k432', label: '432 统计学', course: '贾俊平统计学精讲' },
+  { key: 'eng', label: '英语二', course: '唐迟英语二阅读方法论' },
   { key: 'pol', label: '政治', course: '徐涛马原强化' },
 ];
 
@@ -2665,7 +2759,7 @@ const WEAKSPOT_SUBJECTS = [
 // 2026-12-09 修：原每科只有 1 道，“换一题”无 Key 时只弹提示不换题，点了也是同一道；
 // 现每科 3 道，“换一题”在本地题库内按顺序轮换，轮完一圈才重复）。
 const WEAKSPOT_FALLBACK_QUESTIONS = {
-  math: [
+  k396: [
     {
       question: '求极限：lim(x→0) (sin x − x) / x³',
       hint: '用泰勒展开：sin x = x − x³/6 + o(x³)，代入后约分。',
@@ -2682,21 +2776,21 @@ const WEAKSPOT_FALLBACK_QUESTIONS = {
       answer: '∫ ln x dx = x ln x − ∫ x · (1/x) dx = x ln x − ∫ dx = x ln x − x + C。答案：x ln x − x + C。',
     },
   ],
-  cs: [
+  k432: [
     {
-      question: '已知一棵二叉树的先序遍历为 ABDGHCEFI，中序遍历为 GDHBAECIF，求它的后序遍历。',
-      hint: '先序第一个是根；用根把中序分成左、右子树，递归下去。',
-      answer: '根 A，左子树先序 BDGH、中序 GDHB；右子树先序 CEFI、中序 ECIF。左子树后序 GHDB，右子树后序 EIFC，所以整树后序为 GHDBEIFCA。',
+      question: '某班 5 名学生成绩为 70, 80, 80, 90, 100，求平均数与样本方差。',
+      hint: '平均数 = 总和/5；样本方差分母用 n−1，先算各数与平均数的离差平方和。',
+      answer: '平均数 = 420/5 = 84。离差平方和 = 196+16+16+36+256 = 520，样本方差 = 520/(5−1) = 130。答案：平均数 84，样本方差 130。',
     },
     {
-      question: '入栈顺序为 1, 2, 3, 4, 5，下列哪一个不可能是出栈序列？(A. 5 4 3 2 1  B. 4 5 3 2 1  C. 4 3 5 1 2  D. 1 2 3 4 5)',
-      hint: '按序列模拟进出栈：5 出栈后栈里还剩 1、2，下一个出栈的只能是 2。',
-      answer: '选 C。按 C 模拟：1、2、3、4 入栈，4 出；3 出；5 入栈，5 出，此时栈内为 1、2（栈顶是 2），下一个出栈只能是 2，不可能是 1。A、B、D 都可由合法进出栈得到。',
+      question: '某病发病率 1%，检测灵敏度 99%、特异度 99%（健康人误报率 1%）。一人检测阳性，他真患病的概率约为多少？',
+      hint: '用贝叶斯公式：P(病|阳) = P(阳|病)P(病) / [P(阳|病)P(病) + P(阳|健康)P(健康)]。',
+      answer: '分子 = 0.99×0.01 = 0.0099；分母 = 0.0099 + 0.01×0.99 = 0.0198；概率 = 0.0099/0.0198 = 50%。答案：约 50%，阳性不等于确诊。',
     },
     {
-      question: '一棵完全二叉树共有 100 个节点，求它的叶子节点个数。',
-      hint: '设叶子节点 n₀、度为 2 的节点 n₂，则 n₀ = n₂ + 1；再看度为 1 的节点个数在完全二叉树里只能是 0 或 1。',
-      answer: '节点总数 n = n₀ + n₁ + n₂，n₀ = n₂ + 1，所以 n = 2n₀ + n₁ − 1。n = 100 为偶数时 n₁ = 1，代入得 n₀ = (100 + 1 − 1)/2 = 50。答案：50 个。',
+      question: '假设检验中，第一类错误与第二类错误分别指什么？显著性水平 α 控制的是哪一类？',
+      hint: '先想原假设 H0 为真/为假两种情形下，拒绝或不拒绝 H0 各意味着什么。',
+      answer: '第一类错误（弃真）：H0 为真却拒绝 H0；第二类错误（取伪）：H0 为假却不拒绝 H0。显著性水平 α 控制第一类错误概率的上限；样本量固定时两类错误此消彼长。',
     },
   ],
   eng: [
@@ -2894,8 +2988,8 @@ function seedWeakSpotSample() {
   WEAKSPOT_SUBJECTS.forEach(s => { progBackup[s.key] = S('prog_' + s.key) || 0; });
   S('weakspot_prog_backup', progBackup);
   const sampleFeedback = {
-    math: '极限计算速度慢，洛必达使用条件常弄错',
-    cs: '数据结构树遍历较熟，计组流水线一般',
+    k396: '极限计算速度慢，洛必达使用条件常弄错',
+    k432: '描述统计较熟，假设检验两类错误易混',
     eng: '阅读正确率稳定，长难句分析还行',
     pol: '马原概念基本掌握，选择题正确率尚可',
   };
@@ -2911,9 +3005,9 @@ function seedWeakSpotSample() {
     };
   }
   S('reports', reports);
-  S('prog_math', 25); S('prog_cs', 42); S('prog_eng', 58); S('prog_pol', 35);
+  S('prog_k396', 25); S('prog_k432', 42); S('prog_eng', 58); S('prog_pol', 35);
   S('weakspot_sample', true); S('weakspot_q', null);
-  toast('已加载一周样本数据（数学一最弱）');
+  toast('已加载一周样本数据（396经综最弱）');
   renderWeakSpot();
 }
 
@@ -2937,7 +3031,9 @@ function init() {
   document.getElementById('api-model').value = getApiModel();
 
   // 渲染
+  migrateLegacyData();
   renderCountdown();
+  renderGoalCard();
   renderChecklist();
   renderQuote();
   renderHistory();

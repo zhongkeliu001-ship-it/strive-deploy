@@ -4,13 +4,16 @@ Strive is a free, open-source study-management web app built for students prepar
 
 **Live demo:** https://zhongkeliu001-ship-it.github.io/strive-deploy/strive/
 
+> Maintainer's target (updated 2026-12-24): Applied Statistics master's, Dec 2027 exam — Politics + English II + 396 (math/logic/writing) + 432 Statistics. Reach: Shandong University 360–365; match: Guangdong University of Finance & Economics 350. Exam date is estimated (2027-12-25) until the official announcement.
+
 ## Why it exists
 
 Exam preparation spans many months and several subjects. Students often lose track of how much time they actually spend on each subject and which topics are holding them back. Strive turns daily study into visible, reviewable data so students can adjust their plan before it is too late.
 
 ## Features
 
-- **Daily study check-ins** across subjects (English, politics, mathematics, and major courses)
+- **Goal card** with reach/match schools, per-subject target-score breakdown, four-stage plan (foundation → strengthening → pre-sprint → sprint) and milestone reminders, all computed from the current date
+- **Daily study check-ins** across subjects (396 math, 432 statistics, English II, logic/writing; politics joins automatically from Jul 2027), on a 5.5h/day rhythm with a 3h busy-day floor
 - **Study-time statistics** with per-subject totals and weekly summaries
 - **AI weak-point diagnosis** that reads recent scores, identifies the weakest subject, explains likely causes, and suggests free study resources and practice questions
 - **AI Q&A assistance** (DeepSeek) for questions that come up while studying
@@ -41,6 +44,7 @@ This project is actively maintained by its primary maintainer, who handles featu
 
 ## Roadmap
 
+- Deploy the companion 《396一本通》 textbook web edition and cross-link it with this dashboard
 - More subjects and exam types beyond the postgraduate entrance exam
 - Exportable study reports
 - Improved weak-point diagnosis with longer score history
