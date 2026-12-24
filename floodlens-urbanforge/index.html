@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FloodLens — Urban Flood-Resilience Dashboard</title>
+<style>
+  :root{--bg:#0b1622;--panel:#122334;--panel2:#16293d;--ink:#e8f1f8;--muted:#9db4c6;--accent:#38bdf8;--green:#22c55e;--yellow:#eab308;--orange:#f97316;--red:#ef4444;--line:#24405a}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:22px 28px 8px} h1{margin:0;font-size:30px} h1 span{color:var(--accent)}
+  .sub{color:var(--muted);margin-top:6px;max-width:900px;line-height:1.5}
+  main{padding:16px 28px 28px;display:grid;gap:16px;max-width:1280px;margin:0 auto}
+  .row{display:grid;gap:16px} .cols4{grid-template-columns:repeat(4,1fr)} .cols2{grid-template-columns:1.2fr .8fr}
+  @media(max-width:900px){.cols4{grid-template-columns:repeat(2,1fr)}.cols2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:16px} .kpi{font-size:30px;font-weight:700} .label{color:var(--muted);font-size:13px}
+  select,button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+  button{cursor:pointer} button:hover{border-color:var(--accent)}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .badge.live{background:#14532d;color:#bbf7d0}.badge.sample{background:#713f12;color:#fde68a}
+  .heat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.heat{grid-template-columns:repeat(2,1fr)}}
+  .cell{border-radius:12px;padding:14px;color:#0b1622;min-height:96px}
+  .cell b{display:block;font-size:15px}.cell .score{font-size:28px;font-weight:800}.cell small{opacity:.85}
+  .bar{height:14px;border-radius:7px;background:#0b1622;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+  .comp{display:grid;grid-template-columns:170px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+  input[type=range]{width:100%} .slider{margin:12px 0}.slider label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  code{background:#0b1622;padding:2px 6px;border-radius:6px;color:#bae6fd}
+  .formula{line-height:1.9;font-size:14px;color:var(--muted)} .formula b{color:var(--ink)}
+  ul{margin:6px 0;padding-left:20px;line-height:1.7;color:var(--muted)} li b{color:var(--ink)}
+  footer{padding:0 28px 30px;color:var(--muted);font-size:13px;line-height:1.7;max-width:1280px;margin:0 auto}
+  canvas{width:100%;height:220px;display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>Flood<span>Lens</span></h1>
+  <p class="sub">An explainable flood-resilience dashboard for rainy cities. Live rainfall from the free
+  Open-Meteo forecast API feeds a transparent 0–100 waterlogging risk score for eight demo districts,
+  so students and communities can see <em>where</em> risk concentrates, <em>why</em>, and what drainage
+  improvements would change.</p>
+</header>
+<main>
+  <section class="card controls">
+    <label>City
+      <select id="city">
+        <option value="shaoyang" selected>Shaoyang, Hunan</option>
+        <option value="changsha">Changsha, Hunan</option>
+        <option value="wuhan">Wuhan, Hubei</option>
+        <option value="guangzhou">Guangzhou, Guangdong</option>
+        <option value="shenzhen">Shenzhen, Guangdong</option>
+      </select>
+    </label>
+    <button id="refresh">Refresh rainfall</button>
+    <button id="sampleBtn">Use sample data</button>
+    <span id="source" class="badge sample">loading…</span>
+    <span class="label" id="updated"></span>
+  </section>
+
+  <section class="row cols4">
+    <div class="card"><div class="label">Highest-risk district</div><div class="kpi" id="kpiDistrict">–</div><div class="label" id="kpiDistrictSub"></div></div>
+    <div class="card"><div class="label">Rain next 24 h</div><div class="kpi" id="kpiRain24">–</div><div class="label">millimetres, city level</div></div>
+    <div class="card"><div class="label">Peak hourly rain</div><div class="kpi" id="kpiPeak">–</div><div class="label" id="kpiPeakSub">mm in one hour</div></div>
+    <div class="card"><div class="label">Recommended action</div><div class="kpi" id="kpiAction" style="font-size:22px;padding-top:6px">–</div><div class="label" id="kpiActionSub"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>District risk heatmap <span class="label">(demo district parameters — see notes)</span></h2>
+    <div class="heat" id="heat"></div>
+  </section>
+
+  <section class="row cols2">
+    <div class="card">
+      <h2>72-hour rainfall &amp; city risk</h2>
+      <canvas id="chart" width="720" height="220"></canvas>
+      <div class="label">Bars: hourly precipitation (mm). Line: rolling 24 h city-level risk score (average district).</div>
+    </div>
+    <div class="card">
+      <h2>Why this score? <span class="label" id="compTitle"></span></h2>
+      <div id="components"></div>
+      <p class="formula"><b>Transparent model.</b> Score =
+        <code>40·min(rain24/100,1) + 25·min(peak/30,1) + 15·min(rain6/60,1)
+        + 10·lowLying + 10·(1 − drainage)</code>, capped at 0–100.
+        Bands: &lt;25 green · 25–49 yellow · 50–74 orange · ≥75 red.
+        Every input is shown above — no black box.</p>
+    </div>
+  </section>
+
+  <section class="row cols2">
+    <div class="card">
+      <h2>What-if engineering simulator</h2>
+      <div class="slider"><label><span>Rainfall multiplier</span><span id="rainMulVal">1.0×</span></label>
+        <input type="range" id="rainMul" min="0.5" max="2" step="0.1" value="1"></div>
+      <div class="slider"><label><span>Drainage improvement</span><span id="drainVal">+0%</span></label>
+        <input type="range" id="drain" min="0" max="0.5" step="0.05" value="0"></div>
+      <p class="label" id="whatifNote">Drag the sliders: the heatmap and KPIs recompute instantly.
+      Try 1.5× rain, then add +30% drainage to see how much engineering offsets a heavier storm.</p>
+    </div>
+    <div class="card">
+      <h2>Action checklist</h2>
+      <ul id="actions"></ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>Data:</b> rainfall via the free <a href="https://open-meteo.com/" style="color:var(--accent)">Open-Meteo</a>
+  forecast API (no key; weather data by Open-Meteo.com, CC BY 4.0). District low-lying and drainage parameters are clearly-labelled <b>demo data</b> — illustrative only, not real flood risk and not for emergency decisions,
+  not official measurements; the upgrade path is to ingest municipal drainage, river-level and road-closure feeds.
+  If the API is unreachable, FloodLens automatically switches to labelled sample data so the demo always runs.</p>
+  <p><b>AI-use disclosure:</b> code and copy for this project were primarily generated by an AI agent under the author's direction during UrbanForge (code generation,
+  copywriting and testing). The risk model, district parameters and design choices were specified and reviewed
+  by the author; all formulas are shown on this page.</p>
+</footer>
+
+<script>
+"use strict";
+/* ===== Pure model (also unit-tested headlessly) ===== */
+var CITIES = {
+  shaoyang:{name:"Shaoyang",lat:27.24,lon:111.47},
+  changsha:{name:"Changsha",lat:28.23,lon:112.94},
+  wuhan:{name:"Wuhan",lat:30.59,lon:114.31},
+  guangzhou:{name:"Guangzhou",lat:23.13,lon:113.26},
+  shenzhen:{name:"Shenzhen",lat:22.55,lon:114.06}
+};
+/* Demo district parameters (0..1). NOT official data. */
+var DISTRICTS = [
+  {name:"Old Town Riverside", lowLying:0.92, drainage:0.35},
+  {name:"University Campus",  lowLying:0.55, drainage:0.60},
+  {name:"Railway Station",    lowLying:0.78, drainage:0.45},
+  {name:"North Industrial",   lowLying:0.40, drainage:0.70},
+  {name:"Lakeside Community", lowLying:0.85, drainage:0.50},
+  {name:"Hilltop New Town",   lowLying:0.15, drainage:0.85},
+  {name:"Market Street",      lowLying:0.68, drainage:0.40},
+  {name:"South Suburb",       lowLying:0.48, drainage:0.55}
+];
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+/* Transparent weighted score, 0..100. rain* in mm. */
+function riskScore(rain24, peak, rain6, lowLying, drainage){
+  var s = 40*Math.min(rain24/100,1)
+        + 25*Math.min(peak/30,1)
+        + 15*Math.min(rain6/60,1)
+        + 10*clamp(lowLying,0,1)
+        + 10*(1-clamp(drainage,0,1));
+  return clamp(Math.round(s*10)/10, 0, 100);
+}
+function band(score){
+  if(score>=75) return {name:"Red",    color:"#ef4444", action:"Act now"};
+  if(score>=50) return {name:"Orange", color:"#f97316", action:"Prepare"};
+  if(score>=25) return {name:"Yellow", color:"#eab308", action:"Watch"};
+  return               {name:"Green",  color:"#22c55e", action:"Normal"};
+}
+function summarise(hourly, nowIdx){
+  var next = hourly.slice(nowIdx, nowIdx+72);
+  var sum=function(a){return a.reduce(function(x,y){return x+y;},0);};
+  var rain6  = sum(next.slice(0,6));
+  var rain24 = sum(next.slice(0,24));
+  var peak   = Math.max.apply(null, next.slice(0,24).concat([0]));
+  var peakIdx= next.slice(0,24).indexOf(peak);
+  return {next:next, rain6:rain6, rain24:rain24, peak:peak, peakIdx:peakIdx};
+}
+/* Deterministic labelled sample rainfall (mm/h), 72 h storm pattern. */
+function sampleHourly(){
+  var out=[];
+  for(var i=0;i<72;i++){
+    var wave = Math.max(0, Math.sin((i-8)/72*Math.PI*2));
+    out.push(Math.round((wave*wave*14 + (i%9===0?3:0))*10)/10);
+  }
+  return out;
+}
+/* ===== App state & rendering (browser only) ===== */
+if (typeof document !== "undefined") {
+  var state = {hourly: sampleHourly(), times: [], live:false, city:"shaoyang"};
+  var $ = function(id){return document.getElementById(id);};
+
+  function currentInputs(){
+    var s = summarise(state.hourly, 0);
+    var mul = parseFloat($("rainMul").value);
+    var drainBoost = parseFloat($("drain").value);
+    return {s:s, mul:mul, drainBoost:drainBoost,
+            rain24:s.rain24*mul, rain6:s.rain6*mul, peak:s.peak*mul};
+  }
+  function districtScores(inp){
+    return DISTRICTS.map(function(d){
+      var drainage = clamp(d.drainage + inp.drainBoost, 0, 1);
+      return {name:d.name, lowLying:d.lowLying, drainage:drainage,
+              score:riskScore(inp.rain24, inp.peak, inp.rain6, d.lowLying, drainage)};
+    }).sort(function(a,b){return b.score-a.score;});
+  }
+  function render(){
+    var inp = currentInputs();
+    var scored = districtScores(inp);
+    var top = scored[0], topBand = band(top.score);
+    $("rainMulVal").textContent = inp.mul.toFixed(1)+"×";
+    $("drainVal").textContent = "+"+Math.round(inp.drainBoost*100)+"%";
+    $("kpiDistrict").textContent = top.name;
+    $("kpiDistrictSub").textContent = "risk "+top.score.toFixed(0)+" / 100 · "+topBand.name;
+    $("kpiRain24").textContent = inp.rain24.toFixed(1)+" mm";
+    $("kpiPeak").textContent = inp.peak.toFixed(1)+" mm";
+    $("kpiPeakSub").textContent = "expected in about "+inp.s.peakIdx+" h";
+    $("kpiAction").textContent = topBand.action;
+    $("kpiAction").style.color = topBand.color;
+    $("kpiActionSub").textContent = "for "+top.name+" ("+topBand.name+" band)";
+
+    $("heat").innerHTML = scored.map(function(d){
+      var b = band(d.score);
+      return '<div class="cell" style="background:'+b.color+'"><b>'+d.name+'</b>'+
+        '<span class="score">'+d.score.toFixed(0)+'</span> <small>/ 100 · '+b.name+'</small><br>'+
+        '<small>low-lying '+(d.lowLying*100).toFixed(0)+'% · drainage '+(d.drainage*100).toFixed(0)+'%</small></div>';
+    }).join("");
+
+    var parts = [
+      ["Rain next 24 h (40%)", 40*Math.min(inp.rain24/100,1), 40],
+      ["Peak hourly rain (25%)", 25*Math.min(inp.peak/30,1), 25],
+      ["Rain next 6 h (15%)", 15*Math.min(inp.rain6/60,1), 15],
+      ["Low-lying terrain (10%)", 10*top.lowLying, 10],
+      ["Drainage deficit (10%)", 10*(1-top.drainage), 10]
+    ];
+    $("compTitle").textContent = "— "+top.name;
+    $("components").innerHTML = parts.map(function(p){
+      return '<div class="comp"><span>'+p[0]+'</span><div class="bar"><i style="width:'+
+        (p[1]/p[2]*100).toFixed(0)+'%"></i></div><span>+'+p[1].toFixed(1)+'</span></div>';
+    }).join("");
+
+    var acts = {
+      "Red":["<b>Avoid</b> riverside roads and underpasses in "+top.name+".",
+             "<b>Move</b> valuables and vehicles to higher ground now.",
+             "<b>Follow</b> official warnings; do not walk through floodwater."],
+      "Orange":["<b>Prepare</b> sandbags / door barriers in low-lying homes.",
+                "<b>Charge</b> phones and check on elderly neighbours.",
+                "<b>Plan</b> a high-ground route to campus or work."],
+      "Yellow":["<b>Watch</b> the next forecast update and drain grates near you.",
+                "<b>Keep</b> umbrellas and waterproof shoes ready."],
+      "Green":["<b>Normal</b> activity. Recheck before heavy-rain season events.",
+               "<b>Use</b> the what-if simulator to plan drainage upgrades."]
+    };
+    $("actions").innerHTML = acts[topBand.name].map(function(a){return "<li>"+a+"</li>";}).join("");
+    drawChart(inp);
+  }
+  function drawChart(inp){
+    var c = $("chart"), ctx = c.getContext("2d");
+    var W=c.width,H=c.height,pad=28;
+    ctx.clearRect(0,0,W,H);
+    var data = inp.s.next.map(function(v){return v*inp.mul;});
+    var maxRain = Math.max.apply(null, data.concat([5]));
+    var bw = (W-pad*2)/72;
+    ctx.fillStyle="#38bdf8";
+    data.forEach(function(v,i){
+      var h=(v/maxRain)*(H-pad*2);
+      ctx.fillRect(pad+i*bw, H-pad-h, Math.max(1,bw-1), h);
+    });
+    /* rolling-24h average-district risk line */
+    var avgLow=0.6, avgDrain=clamp(0.55+inp.drainBoost,0,1);
+    ctx.strokeStyle="#f97316"; ctx.lineWidth=2; ctx.beginPath();
+    for(var i=0;i<72;i++){
+      var win=data.slice(Math.max(0,i-23),i+1);
+      var r24=win.reduce(function(x,y){return x+y;},0);
+      var pk=Math.max.apply(null,win.concat([0]));
+      var r6=data.slice(Math.max(0,i-5),i+1).reduce(function(x,y){return x+y;},0);
+      var sc=riskScore(r24,pk,r6,avgLow,avgDrain);
+      var x=pad+i*bw+bw/2, y=H-pad-(sc/100)*(H-pad*2);
+      if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    ctx.fillStyle="#9db4c6"; ctx.font="11px system-ui";
+    ctx.fillText("0h",pad,H-8); ctx.fillText("24h",pad+24*bw,H-8);
+    ctx.fillText("48h",pad+48*bw,H-8); ctx.fillText("72h",W-pad-18,H-8);
+    ctx.fillText("max "+maxRain.toFixed(1)+" mm/h",pad,14);
+  }
+  function setSource(live, note){
+    state.live=live;
+    var el=$("source");
+    el.className="badge "+(live?"live":"sample");
+    el.textContent=live?"● Live Open-Meteo data":"● Sample data (labelled demo)";
+    $("updated").textContent=note||"";
+  }
+  function useSample(note){
+    state.hourly=sampleHourly(); state.times=[];
+    setSource(false, note||"Showing deterministic sample storm pattern.");
+    render();
+  }
+  function fetchLive(){
+    var city=CITIES[state.city];
+    var url="https://api.open-meteo.com/v1/forecast?latitude="+city.lat+"&longitude="+city.lon+
+            "&hourly=precipitation&forecast_days=3&timezone=auto";
+    setSource(false,"Loading live rainfall for "+city.name+"…");
+    fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(j){
+        var precip=(j.hourly&&j.hourly.precipitation)||[];
+        if(precip.length<24) throw new Error("short series");
+        state.hourly=precip.map(function(v){return v==null?0:v;});
+        state.times=j.hourly.time||[];
+        setSource(true, city.name+" · updated "+new Date().toLocaleTimeString());
+        render();
+      })
+      .catch(function(){ useSample("Live API unreachable — sample data shown instead."); });
+  }
+  $("city").addEventListener("change",function(){state.city=this.value;fetchLive();});
+  $("refresh").addEventListener("click",fetchLive);
+  $("sampleBtn").addEventListener("click",function(){useSample();});
+  $("rainMul").addEventListener("input",render);
+  $("drain").addEventListener("input",render);
+  useSample("Loading…");
+  fetchLive();
+}
+</script>
+</body>
+</html>
