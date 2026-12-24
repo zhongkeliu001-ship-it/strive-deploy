@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBridge — AI Mistake Coach for Under-Resourced Learners</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--line:#334155}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55}
+body.large{font-size:22px}body.contrast{--bg:#000;--card:#111;--ink:#fff;--mut:#e5e5e5;--acc:#ffff00;--line:#fff}
+header{padding:20px;max-width:1080px;margin:auto}
+h1{margin:0 0 6px;font-size:2em}.sub{color:var(--mut)}
+main{max-width:1080px;margin:auto;padding:0 20px 40px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 12px;font-size:1.3em}
+label{display:block;margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:1em}
+button{padding:12px 20px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#082f49;font-weight:700;font-size:1em;cursor:pointer;margin:6px 6px 6px 0}
+button.ghost{background:transparent;color:var(--acc)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--warn);color:#451a03;font-weight:700;font-size:.85em}
+.badge.live{background:var(--ok);color:#052e16}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:1.8em;display:block}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.hint{color:var(--warn)}.sol{color:var(--ok)}.hidden{display:none}
+.bar{height:18px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+footer{max-width:1080px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:.9em}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>🌉 StudyBridge</h1>
+<p class="sub">An AI mistake coach for learners with no tutor, no cram school, and a slow connection. Paste one wrong question — get a diagnosis, three practice questions, and a review plan. Works offline in sample mode; no account, no payment.</p>
+<div class="row">
+<span id="modeBadge" class="badge">Sample mode (offline demo)</span>
+<span>
+<button class="ghost" id="fontBtn" type="button">Large text</button>
+<button class="ghost" id="contrastBtn" type="button">High contrast</button>
+</span>
+</div>
+</header>
+<main>
+<section class="card" aria-labelledby="h-add">
+<h2 id="h-add">1. Add a mistake</h2>
+<label for="subject">Subject</label>
+<select id="subject"><option>Math</option><option>English</option><option>Computer Science</option><option>Politics</option></select>
+<label for="question">The question you got wrong</label>
+<textarea id="question" rows="3" placeholder="Paste or type the question here…"></textarea>
+<label for="myAnswer">Your (wrong) answer</label>
+<input id="myAnswer" placeholder="What you answered">
+<label for="rightAnswer">Correct answer (if you know it)</label>
+<input id="rightAnswer" placeholder="Optional">
+<button id="diagnoseBtn" type="button">Diagnose my mistake</button>
+<button class="ghost" id="sampleBtn" type="button">Try a sample mistake</button>
+</section>
+
+<section class="card hidden" id="diagCard" aria-labelledby="h-diag">
+<h2 id="h-diag">2. Diagnosis</h2>
+<div id="diagnosis" aria-live="polite"></div>
+<h2 style="margin-top:20px">3. Three prescription questions</h2>
+<p class="sub">Hint first. Try before you reveal the solution — that is where learning happens.</p>
+<div id="practice"></div>
+<button id="finishBtn" type="button">Finish &amp; schedule review</button>
+</section>
+
+<section class="card" aria-labelledby="h-dash">
+<h2 id="h-dash">Your bridge dashboard</h2>
+<div class="grid">
+<div class="stat"><b id="stTotal">0</b>Mistakes logged</div>
+<div class="stat"><b id="stMastered">0</b>Mastered</div>
+<div class="stat"><b id="stDue">0</b>Due today</div>
+<div class="stat"><b id="stAcc">—</b>Practice accuracy</div>
+</div>
+<h3>Weak spots by subject</h3>
+<div id="weak"></div>
+<h3>Review queue (1 / 3 / 7 days)</h3>
+<div id="queue"></div>
+</section>
+
+<section class="card" aria-labelledby="h-key">
+<h2 id="h-key">Optional: use live AI</h2>
+<p class="sub">Without a key, StudyBridge uses a built-in labelled sample bank — the full flow still works offline. If you have a DeepSeek API key, paste it here; it is stored in plaintext only in your browser (localStorage) and sent only to DeepSeek, together with the question and answers you submit for diagnosis. Use a limited-quota key, avoid shared devices, and tap Remove key when done. Offline sample mode uploads nothing.</p>
+<label for="apiKey">DeepSeek API key (optional)</label>
+<input id="apiKey" type="password" autocomplete="off" placeholder="sk-…">
+<button id="saveKeyBtn" type="button">Save key</button>
+<button class="ghost" id="clearKeyBtn" type="button">Remove key</button>
+</section>
+</main>
+<footer>StudyBridge — built for Code for Humanity. AI disclosure: code and copy were primarily generated by an AI agent under the author's direction. Diagnosis and practice questions are generated by DeepSeek when a key is provided, otherwise by a clearly labelled built-in sample bank. New code written during the event period; concept informed by the author's earlier study tools.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="studybridge_v1", LSKEY="studybridge_key";
+const CAUSES=["Concept gap","Calculation slip","Misread the question","Missing method"];
+const BANK={
+"Math":{cause:0,why:"The core concept behind this question is not yet solid, so similar questions will keep failing until it is rebuilt with guided practice.",qs:[
+{q:"If f(x)=x^2-4x+3, what is the minimum value of f?",hint:"Complete the square: (x-2)^2-1.",a:"-1",sol:"f(x)=(x-2)^2-1, minimum -1 at x=2."},
+{q:"Solve x^2-5x+6=0.",hint:"Factor: look for two numbers multiplying to 6 and adding to 5.",a:"x=2 or x=3",sol:"(x-2)(x-3)=0, so x=2 or x=3."},
+{q:"What is the derivative of 3x^3-2x?",hint:"Power rule: d/dx x^n = n·x^(n-1).",a:"9x^2-2",sol:"3·3x^2-2 = 9x^2-2."}]},
+"English":{cause:2,why:"The wording of the question was likely misread — a common trap when options differ by one small word.",qs:[
+{q:"Choose: 'Neither the teacher nor the students ___ in the lab.' (was/were)",hint:"With neither…nor, the verb agrees with the nearer subject.",a:"were",sol:"'students' is nearer and plural, so 'were'."},
+{q:"Choose the synonym of 'scarce': rare / common / cheap / loud",hint:"Scarce means in short supply.",a:"rare",sol:"Scarce = rare, not plentiful."},
+{q:"Fill in: 'She has lived here ___ 2019.' (for/since)",hint:"A point in time takes 'since'.",a:"since",sol:"2019 is a starting point: since 2019."}]},
+"Computer Science":{cause:3,why:"A standard method pattern is missing — once you own the pattern, this whole family of questions becomes routine.",qs:[
+{q:"What is the time complexity of binary search on a sorted array?",hint:"Each step halves the search space.",a:"O(log n)",sol:"Halving n repeatedly takes log2(n) steps."},
+{q:"A stack pops in which order? (FIFO/LIFO)",hint:"Think of a stack of plates.",a:"LIFO",sol:"Last in, first out."},
+{q:"How many bits are in one byte?",hint:"A nibble is 4.",a:"8",sol:"One byte = 8 bits."}]},
+"Politics":{cause:0,why:"A key concept boundary is blurry; contrasting the neighbouring concepts side by side fixes it fastest.",qs:[
+{q:"Which organ is China's highest organ of state power?",hint:"It elects the President and amends the Constitution.",a:"National People's Congress",sol:"The NPC is the highest organ of state power."},
+{q:"The fundamental task of socialism is to develop ___?",hint:"Deng Xiaoping's famous formulation.",a:"the productive forces",sol:"Liberate and develop the productive forces."},
+{q:"Which contradiction is principal in Chinese society today (19th Party Congress)?",hint:"Unbalanced development vs growing needs.",a:"People's growing needs for a better life vs unbalanced and inadequate development",sol:"As stated at the 19th Party Congress."}]}
+};
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{items:[],stats:{tried:0,right:0}}}catch(e){return{items:[],stats:{tried:0,right:0}}}}
+function save(){localStorage.setItem(LS,JSON.stringify(state))}
+function today(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function addDays(t,n){return t+n*86400000}
+function fmt(t){return new Date(t).toISOString().slice(0,10)}
+let current=null;
+
+function diagnoseLocal(subject){const b=BANK[subject];return{cause:CAUSES[b.cause],why:b.why,qs:b.qs,source:"sample"}}
+async function diagnoseAI(subject,q,my,right,key){
+ const prompt=`You are a kind tutor for an under-resourced student. Subject: ${subject}. Question: ${q}. Student answer: ${my}. Correct answer: ${right||"unknown"}. Reply ONLY JSON: {"cause":"one of ${CAUSES.join("|")}","why":"one encouraging sentence","qs":[{"q":"...","hint":"...","a":"short answer","sol":"worked solution"} x3 similar questions]}`;
+ const r=await fetch("https://api.deepseek.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"deepseek-chat",temperature:0.7,max_tokens:1500,response_format:{type:"json_object"},messages:[{role:"user",content:prompt}]})});
+ if(!r.ok)throw new Error("API "+r.status);
+ const j=await r.json();const out=JSON.parse(j.choices[0].message.content);out.source="ai";return out;
+}
+async function diagnose(){
+ const subject=$("subject").value,q=$("question").value.trim();
+ if(!q){alert("Type or paste the question first — or tap 'Try a sample mistake'.");return}
+ const key=localStorage.getItem(LSKEY);let d;
+ if(key){try{d=await diagnoseAI(subject,q,$("myAnswer").value,$("rightAnswer").value,key)}catch(e){d=diagnoseLocal(subject);d.note="Live AI unreachable ("+e.message+"), showing labelled sample diagnosis instead."}}
+ else d=diagnoseLocal(subject);
+ current={id:Date.now(),subject,question:q,cause:d.cause,why:d.why,qs:d.qs,results:[null,null,null],created:today(),stage:0,due:addDays(today(),1),mastered:false};
+ renderDiag(d);
+}
+function renderDiag(d){
+ $("diagCard").classList.remove("hidden");
+ $("diagnosis").innerHTML=`<p><span class="badge ${d.source==="ai"?"live":""}">${d.source==="ai"?"Live AI diagnosis":"Sample diagnosis (offline)"}</span></p>
+ <p><strong>Main cause:</strong> ${esc(current.cause)}</p><p>${esc(current.why)}</p>${d.note?`<p class="hint">${esc(d.note)}</p>`:""}`;
+ $("practice").innerHTML=current.qs.map((x,i)=>`<div class="q">
+  <p><strong>Q${i+1}.</strong> ${esc(x.q)}</p>
+  <label for="ans${i}">Your answer</label><input id="ans${i}">
+  <button type="button" data-hint="${i}" class="ghost">Show hint</button>
+  <button type="button" data-check="${i}">Check</button>
+  <p class="hint hidden" id="hint${i}">Hint: ${esc(x.hint)}</p>
+  <p id="fb${i}" aria-live="polite"></p>
+  <p class="sol hidden" id="sol${i}">Solution: ${esc(x.sol)}</p></div>`).join("");
+ document.querySelectorAll("[data-hint]").forEach(b=>b.onclick=()=>$("hint"+b.dataset.hint).classList.toggle("hidden"));
+ document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>check(+b.dataset.check));
+ $("diagCard").scrollIntoView({behavior:"smooth"});
+}
+function norm(s){return String(s).toLowerCase().replace(/[\s，。,.]/g,"")}
+function check(i){
+ const x=current.qs[i],v=$("ans"+i).value;
+ const ok=norm(v)===norm(x.a)||norm(v).includes(norm(x.a));
+ current.results[i]=ok;state.stats.tried++;if(ok)state.stats.right++;
+ $("fb"+i).textContent=ok?"✅ Correct — well done.":"❌ Not yet. Read the solution, then try the next one.";
+ $("sol"+i).classList.remove("hidden");save();renderDash();
+}
+function finish(){
+ if(!current)return;
+ const done=current.results.filter(r=>r!==null).length;
+ if(done<3){alert("Try all three questions first ("+done+"/3 done).");return}
+ current.mastered=current.results.every(Boolean);
+ current.due=addDays(today(),current.mastered?7:1);
+ state.items.push(current);save();renderDash();
+ alert(current.mastered?"Mastered! Review again in 7 days to lock it in.":"Saved. Review tomorrow — spaced repetition beats re-reading.");
+ current=null;$("diagCard").classList.add("hidden");$("question").value="";$("myAnswer").value="";$("rightAnswer").value="";
+}
+function renderDash(){
+ const t=today();
+ $("stTotal").textContent=state.items.length;
+ $("stMastered").textContent=state.items.filter(i=>i.mastered).length;
+ $("stDue").textContent=state.items.filter(i=>i.due<=t).length;
+ $("stAcc").textContent=state.stats.tried?Math.round(100*state.stats.right/state.stats.tried)+"%":"—";
+ const subs=Object.keys(BANK);
+ $("weak").innerHTML=subs.map(s=>{
+  const items=state.items.filter(i=>i.subject===s);
+  const weak=items.filter(i=>!i.mastered).length;
+  const pct=items.length?Math.round(100*(items.length-weak)/items.length):100;
+  return `<div class="row"><span>${s} (${items.length} logged, ${weak} shaky)</span><span>${pct}% solid</span></div><div class="bar" role="img" aria-label="${s} ${pct}% solid"><i style="width:${pct}%"></i></div>`;
+ }).join("");
+ const q=[...state.items].sort((a,b)=>a.due-b.due).slice(0,10);
+ $("queue").innerHTML=q.length?`<table><tr><th>Due</th><th>Subject</th><th>Cause</th><th>Status</th></tr>${q.map(i=>`<tr><td>${fmt(i.due)}${i.due<=t?" (today)":""}</td><td>${esc(i.subject)}</td><td>${esc(i.cause)}</td><td>${i.mastered?"Mastered":"Review"}</td></tr>`).join("")}</table>`:"<p class='sub'>No reviews yet — diagnose your first mistake above.</p>";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function refreshMode(){const k=localStorage.getItem(LSKEY);const b=$("modeBadge");b.textContent=k?"Live AI mode (your key, stored locally)":"Sample mode (offline demo)";b.className="badge"+(k?" live":"")}
+$("diagnoseBtn").onclick=diagnose;
+$("finishBtn").onclick=finish;
+$("sampleBtn").onclick=()=>{$("subject").value="Math";$("question").value="Find the minimum value of f(x)=x^2-4x+3.";$("myAnswer").value="3";$("rightAnswer").value="-1";diagnose()};
+$("saveKeyBtn").onclick=()=>{const v=$("apiKey").value.trim();if(v){localStorage.setItem(LSKEY,v);$("apiKey").value="";refreshMode();alert("Key saved in this browser only.")}};
+$("clearKeyBtn").onclick=()=>{localStorage.removeItem(LSKEY);refreshMode()};
+$("fontBtn").onclick=()=>document.body.classList.toggle("large");
+$("contrastBtn").onclick=()=>document.body.classList.toggle("contrast");
+refreshMode();renderDash();
+</script>
+</body>
+</html>
