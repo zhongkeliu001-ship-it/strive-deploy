@@ -1,42 +1,173 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CET 听力音频</title>
-<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f5f7;color:#1d1d1f}
-main{max-width:640px;margin:0 auto;padding:32px 20px}h1{font-family:Georgia,serif;font-style:italic;font-weight:400}
-.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-button{background:#1b4d7e;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px}
-button.stop{background:#86868b;margin-left:10px}.meta{color:#6e6e73;line-height:1.7}
-a{color:#1b4d7e;text-decoration:none;line-height:2}audio{width:100%;margin-top:14px}</style></head>
-<body><main><h1>College English Test</h1><div class="card">
-<h2 id="title">CET 听力音频</h2><p class="meta" id="meta">加载中…</p>
-<div id="player"></div><p class="meta">合成语音，只放一遍。先预读选项，再播放。</p>
-<div id="list"></div></div></main>
+<title>CET 听力音频 · 可调进度</title>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#FAFAFC;color:#1D1D1F}
+main{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+h1{font-family:Georgia,"Noto Serif",serif;font-style:italic;font-weight:400;font-size:30px;margin:8px 0 4px}
+.sub{color:#6E6E73;font-size:14px;line-height:1.7}
+.card{background:#fff;border:1px solid #E5E5EA;border-radius:12px;padding:20px;margin-top:16px}
+h2{font-size:19px;margin:0 0 6px}.meta{color:#6E6E73;font-size:14px;line-height:1.7}
+.totalbar{height:8px;background:#F5F5F7;border:1px solid #E5E5EA;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.totalbar i{display:block;height:100%;background:#1B4D7E;width:0;transition:width .3s}
+button{background:#fff;color:#1D1D1F;border:1px solid #D2D2D7;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+button.primary{background:#1B4D7E;color:#fff;border-color:#1B4D7E;padding:12px 26px;font-size:17px}
+button.on{background:#F3F6FA;color:#1B4D7E;border-color:#1B4D7E;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.row .lab{color:#6E6E73;font-size:13px;margin-right:2px}
+input[type=range]{width:100%;accent-color:#1B4D7E;height:32px}
+.prog-lab{display:flex;justify-content:space-between;color:#6E6E73;font-size:13px}
+.script{margin-top:14px;border-top:1px solid #E5E5EA;padding-top:12px}
+.script p{font-family:Georgia,"Noto Serif",serif;font-size:17px;line-height:1.75;margin:0 0 8px;padding:4px 8px;border-radius:6px;cursor:pointer}
+.script p.cur{background:#F3F6FA;outline:1px solid #1B4D7E}
+.script p.pause{color:#86868B;font-family:inherit;font-size:14px;text-align:center;cursor:default}
+.script .who{color:#1B4D7E;font-weight:700;font-family:-apple-system,sans-serif;font-size:13px}
+.unit{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #F5F5F7}
+.unit a{color:#1D1D1F;text-decoration:none;flex:1;line-height:1.5}
+.unit .tick{width:26px;height:26px;border-radius:50%;border:1px solid #D2D2D7;background:#fff;color:#2B6A4F;font-size:15px;padding:0;flex:none}
+.unit.done a{color:#86868B}.unit.done .tick{background:#F4F8F6;border-color:#2B6A4F}
+.note{border-left:3px solid #9A5B13;background:#FCF8F2;padding:10px 14px;border-radius:0 8px 8px 0;color:#515154;font-size:14px;line-height:1.7;margin-top:16px}
+</style></head>
+<body><main>
+<h1>College English Test</h1>
+<div class="sub">听力播放 · 进度可拖动调节 · 倍速 · AB复读 · 逐句精听</div>
+<div class="card">
+<div class="meta" id="total-lab">总进度加载中…</div>
+<div class="totalbar"><i id="total-fill"></i></div>
+<div id="view"></div>
+<div class="note">扫码播放为设备朗读（合成语音），音质不保证、仅应急；正式练用离线88段MP3包。先预读选项，再播放；只放一遍是考试节奏，精听时再拖进度复读。</div>
+</div></main>
 <script>
+const KEY='cet-listen-progress-v1';
+let store={done:{},pos:{},rate:1,last:null};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 const q=new URLSearchParams(location.search), id=q.get('d');
+let units=[];
 fetch('data.json').then(r=>r.json()).then(data=>{
- const units=data.units;
- if(!id){document.getElementById('meta').textContent='选择一段听力：';
-  document.getElementById('list').innerHTML=units.map(u=>`<a href="?d=${u.id}">${u.label} · ${u.title}</a><br>`).join('');return;}
+ units=data.units; renderTotal();
  const u=units.find(x=>x.id===id);
- if(!u){document.getElementById('meta').textContent='未找到该段音频。';return;}
- document.getElementById('title').textContent=u.label+' · '+u.title;
- document.getElementById('meta').textContent=u.type+' · 约'+u.minutes+'分钟 · 合成语音';
- const p=document.getElementById('player');
- if(u.audio){p.innerHTML=`<audio controls preload="auto" src="${u.audio}"></audio>`;}
- else{p.innerHTML='<button id="play">▶ 播放听力</button><button class="stop" id="stop">停止</button>';
-  document.getElementById('play').onclick=()=>speak(u);
-  document.getElementById('stop').onclick=()=>speechSynthesis.cancel();}
-});
-function speak(u){
- speechSynthesis.cancel();
- const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
- const fem=voices.find(v=>/female|zira|aria|jenny|samantha/i.test(v.name))||voices[0];
- const male=voices.find(v=>/male|guy|david|daniel/i.test(v.name))||voices[1]||voices[0];
- const rate=u.level==='CET-4'?0.82:0.92;
+ if(u) renderPlayer(u); else renderList();
+}).catch(()=>{document.getElementById('view').innerHTML='<p class="meta">数据加载失败，请检查网络后刷新。</p>'});
+function doneCount(){return units.filter(u=>store.done[u.id]).length}
+function renderTotal(){
+ const n=doneCount(),p=units.length?Math.round(n/units.length*100):0;
+ document.getElementById('total-lab').textContent='总进度：已完成 '+n+' / '+units.length+' 段 · '+p+'%';
+ document.getElementById('total-fill').style.width=p+'%';
+}
+function renderList(){
+ const last=units.find(u=>u.id===store.last);
+ let h='<h2>选择一段听力</h2>';
+ if(last&&!store.done[last.id])h+='<p class="meta">上次听到：<a href="?d='+last.id+'" style="color:#1B4D7E">'+last.label+' · '+last.title+'</a>（点开自动续播到上次句子）</p>';
+ h+=units.map(u=>'<div class="unit'+(store.done[u.id]?' done':'')+'">'
+  +'<button class="tick" data-tick="'+u.id+'" title="打勾/取消">'+(store.done[u.id]?'✓':'')+'</button>'
+  +'<a href="?d='+u.id+'">'+u.label+' · '+u.title+'<br><small style="color:#86868B">'+u.type+' · 约'+u.minutes+'分钟</small></a></div>').join('');
+ document.getElementById('view').innerHTML=h;
+ document.querySelectorAll('[data-tick]').forEach(b=>b.onclick=()=>{
+  const k=b.getAttribute('data-tick');store.done[k]=!store.done[k];save();renderTotal();renderList();});
+}
+/* ---------- player ---------- */
+function splitSentences(text){
+ const m=text.match(/[^.!?]+[.!?]+["”']?\s*|\S[^.!?]*$/g);
+ return (m||[text]).map(s=>s.trim()).filter(Boolean);
+}
+function renderPlayer(u){
+ const sents=[];
  u.segments.forEach(s=>{
-  if(s.pause){const u0=new SpeechSynthesisUtterance(' ');u0.rate=0.1;speechSynthesis.speak(u0);return;}
-  const ut=new SpeechSynthesisUtterance(s.text);ut.lang='en-US';ut.rate=rate;
-  ut.voice=s.voice==='M'?male:fem;speechSynthesis.speak(ut);});
+  if(s.pause)sents.push({pause:s.pause,text:'— 答题停顿 '+s.pause+' 秒 —'});
+  else splitSentences(s.text).forEach(t=>sents.push({voice:s.voice,text:t}));
+ });
+ let idx=Math.min(store.pos[u.id]||0,sents.length-1);
+ let playing=false,gen=0,abA=null,abB=null,loopAB=false,timer=null;
+ const baseRate=u.level==='CET-4'?0.82:0.92;
+ store.last=u.id;save();
+ document.getElementById('view').innerHTML=
+  '<p class="meta"><a href="./" style="color:#1B4D7E">← 全部88段</a></p>'
+  +'<h2>'+u.label+' · '+u.title+'</h2>'
+  +'<p class="meta">'+u.type+' · 约'+u.minutes+'分钟 · 共'+sents.length+'句 · 合成语音</p>'
+  +'<div class="row"><button class="primary" id="play">▶ 播放</button>'
+  +'<button id="prev">上一句</button><button id="next">下一句</button>'
+  +'<button id="restart">从头</button></div>'
+  +'<input type="range" id="seek" min="0" max="'+(sents.length-1)+'" step="1" value="'+idx+'" aria-label="播放进度，可拖动调节">'
+  +'<div class="prog-lab"><span id="cur-lab"></span><span>拖动进度条跳句</span><span>'+sents.length+'句</span></div>'
+  +'<div class="row"><span class="lab">倍速</span>'
+  +[0.75,1,1.25,1.5].map(r=>'<button data-rate="'+r+'" class="'+(store.rate===r?'on':'')+'">'+r+'×</button>').join('')
+  +'</div>'
+  +'<div class="row"><span class="lab">AB复读</span>'
+  +'<button id="setA">设A点</button><button id="setB">设B点</button>'
+  +'<button id="loopAB">循环AB：关</button><span class="meta" id="ab-lab">未设</span></div>'
+  +'<div class="row"><button id="markdone">'+(store.done[u.id]?'✓ 已完成（点取消）':'标记完成打勾')+'</button></div>'
+  +'<div class="script" id="script">'
+  +sents.map((s,i)=>s.pause?'<p class="pause" data-i="'+i+'">'+s.text+'</p>'
+    :'<p data-i="'+i+'"><span class="who">'+s.voice+':</span> '+s.text+'</p>').join('')
+  +'</div>';
+ const $=x=>document.getElementById(x);
+ const seek=$('seek');
+ function voices(){
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith('en'));
+  return{fem:vs.find(v=>/female|zira|aria|jenny|samantha/i.test(v.name))||vs[0],
+         male:vs.find(v=>/male|guy|david|daniel/i.test(v.name))||vs[1]||vs[0]};
+ }
+ function paint(){
+  seek.value=idx;
+  $('cur-lab').textContent='第 '+(idx+1)+' / '+sents.length+' 句 · '+Math.round((idx+1)/sents.length*100)+'%';
+  document.querySelectorAll('#script p').forEach(p=>p.classList.toggle('cur',+p.dataset.i===idx));
+  const cur=document.querySelector('#script p.cur');
+  if(cur&&playing)cur.scrollIntoView({block:'center',behavior:'smooth'});
+  $('play').textContent=playing?'⏸ 暂停':'▶ 播放';
+  $('ab-lab').textContent=(abA===null?'未设':'A=第'+(abA+1)+'句')+(abB===null?'':' · B=第'+(abB+1)+'句');
+  $('loopAB').textContent='循环AB：'+(loopAB?'开':'关');
+  $('loopAB').classList.toggle('on',loopAB);
+ }
+ function stopSpeak(){gen++;clearTimeout(timer);if(window.speechSynthesis)speechSynthesis.cancel();}
+ function speakCurrent(){
+  const my=++gen, s=sents[idx];
+  store.pos[u.id]=idx;save();paint();
+  if(s.pause){timer=setTimeout(()=>{if(my===gen)advance()},s.pause*1000);return;}
+  const ut=new SpeechSynthesisUtterance(s.text);
+  ut.lang='en-US';ut.rate=baseRate*store.rate;
+  const v=voices();ut.voice=s.voice==='M'?v.male:v.fem;
+  ut.onend=()=>{if(my===gen&&playing)advance()};
+  ut.onerror=()=>{if(my===gen&&playing)advance()};
+  speechSynthesis.speak(ut);
+ }
+ function advance(){
+  if(loopAB&&abA!==null&&abB!==null&&idx>=abB){idx=abA;speakCurrent();return;}
+  if(idx>=sents.length-1){playing=false;store.done[u.id]=true;store.pos[u.id]=0;idx=sents.length-1;save();renderTotal();
+   $('markdone').textContent='✓ 已完成（点取消）';paint();return;}
+  idx++;speakCurrent();
+ }
+ function jump(i,autoplay){
+  idx=Math.max(0,Math.min(sents.length-1,i));store.pos[u.id]=idx;save();
+  stopSpeak();paint();
+  if(autoplay||playing){playing=true;speakCurrent();}
+ }
+ $('play').onclick=()=>{
+  if(playing){playing=false;stopSpeak();paint();}
+  else{playing=true;speakCurrent();}
+ };
+ $('prev').onclick=()=>jump(idx-1);
+ $('next').onclick=()=>jump(idx+1);
+ $('restart').onclick=()=>jump(0,true);
+ seek.addEventListener('input',()=>jump(+seek.value));
+ document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
+  store.rate=+b.dataset.rate;save();
+  document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));
+  if(playing){stopSpeak();speakCurrent();}
+ });
+ $('setA').onclick=()=>{abA=idx;if(abB!==null&&abB<abA)abB=null;paint()};
+ $('setB').onclick=()=>{abB=idx;if(abA!==null&&abA>abB)abA=null;paint()};
+ $('loopAB').onclick=()=>{
+  if(abA===null||abB===null){$('ab-lab').textContent='先设A点和B点再开循环';return;}
+  loopAB=!loopAB;paint();
+  if(loopAB&&!playing){playing=true;idx=abA;speakCurrent();}
+ };
+ $('markdone').onclick=()=>{
+  store.done[u.id]=!store.done[u.id];save();renderTotal();
+  $('markdone').textContent=store.done[u.id]?'✓ 已完成（点取消）':'标记完成打勾';
+ };
+ document.querySelectorAll('#script p').forEach(p=>p.onclick=()=>jump(+p.dataset.i,true));
+ paint();
 }
 if(window.speechSynthesis)speechSynthesis.getVoices();
 </script></body></html>
