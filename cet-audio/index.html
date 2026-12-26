@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CET 听力音频</title>
+<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f5f7;color:#1d1d1f}
+main{max-width:640px;margin:0 auto;padding:32px 20px}h1{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+button{background:#1b4d7e;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px}
+button.stop{background:#86868b;margin-left:10px}.meta{color:#6e6e73;line-height:1.7}
+a{color:#1b4d7e;text-decoration:none;line-height:2}audio{width:100%;margin-top:14px}</style></head>
+<body><main><h1>College English Test</h1><div class="card">
+<h2 id="title">CET 听力音频</h2><p class="meta" id="meta">加载中…</p>
+<div id="player"></div><p class="meta">合成语音，只放一遍。先预读选项，再播放。</p>
+<div id="list"></div></div></main>
+<script>
+const q=new URLSearchParams(location.search), id=q.get('d');
+fetch('data.json').then(r=>r.json()).then(data=>{
+ const units=data.units;
+ if(!id){document.getElementById('meta').textContent='选择一段听力：';
+  document.getElementById('list').innerHTML=units.map(u=>`<a href="?d=${u.id}">${u.label} · ${u.title}</a><br>`).join('');return;}
+ const u=units.find(x=>x.id===id);
+ if(!u){document.getElementById('meta').textContent='未找到该段音频。';return;}
+ document.getElementById('title').textContent=u.label+' · '+u.title;
+ document.getElementById('meta').textContent=u.type+' · 约'+u.minutes+'分钟 · 合成语音';
+ const p=document.getElementById('player');
+ if(u.audio){p.innerHTML=`<audio controls preload="auto" src="${u.audio}"></audio>`;}
+ else{p.innerHTML='<button id="play">▶ 播放听力</button><button class="stop" id="stop">停止</button>';
+  document.getElementById('play').onclick=()=>speak(u);
+  document.getElementById('stop').onclick=()=>speechSynthesis.cancel();}
+});
+function speak(u){
+ speechSynthesis.cancel();
+ const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+ const fem=voices.find(v=>/female|zira|aria|jenny|samantha/i.test(v.name))||voices[0];
+ const male=voices.find(v=>/male|guy|david|daniel/i.test(v.name))||voices[1]||voices[0];
+ const rate=u.level==='CET-4'?0.82:0.92;
+ u.segments.forEach(s=>{
+  if(s.pause){const u0=new SpeechSynthesisUtterance(' ');u0.rate=0.1;speechSynthesis.speak(u0);return;}
+  const ut=new SpeechSynthesisUtterance(s.text);ut.lang='en-US';ut.rate=rate;
+  ut.voice=s.voice==='M'?male:fem;speechSynthesis.speak(ut);});
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+</script></body></html>
